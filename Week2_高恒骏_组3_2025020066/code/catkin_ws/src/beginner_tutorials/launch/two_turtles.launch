@@ -1,0 +1,52 @@
+<launch>
+  <!-- 附加题（选做）：一个 launch 启动两个 turtlesim 实例，并各自使用不同命名空间。
+
+       命名空间生效后，每个实例的话题都会带上 ns 前缀：
+         /sim1/turtle1/cmd_vel   /sim1/turtle1/pose
+         /sim2/turtle1/cmd_vel   /sim2/turtle1/pose
+       节点名同理变成 /sim1/turtlesim_node、/sim2/turtlesim_node，
+       因此两个实例可以同时存在于同一个 master 下。
+
+       运行：
+         roslaunch beginner_tutorials two_turtles.launch
+       验证：
+         rostopic list | grep cmd_vel
+  -->
+
+  <!-- 第一个实例 -->
+  <group ns="sim1">
+    <node pkg="turtlesim" type="turtlesim_node" name="turtlesim_node" output="screen">
+      <!-- 用参数给两只乌龟不同背景色，便于截图区分（可选） -->
+      <param name="background_r" value="120"/>
+      <param name="background_g" value="180"/>
+      <param name="background_b" value="255"/>
+    </node>
+
+    <!-- 可选：键盘控制该实例。
+         注意 turtlesim 自带的 turtle_teleop_key 部分版本向绝对话题 /turtle1/cmd_vel 发布，
+         因此这里显式 remap 到 sim1 命名空间下，否则会控制到错误的乌龟。
+         同一时刻只能有一个终端持有键盘焦点，故实际验收用 rostopic pub 更可靠。 -->
+    <!--
+    <node pkg="turtlesim" type="turtle_teleop_key" name="teleop" output="screen">
+      <remap from="turtle1/cmd_vel" to="/sim1/turtle1/cmd_vel"/>
+      <remap from="/turtle1/cmd_vel" to="/sim1/turtle1/cmd_vel"/>
+    </node>
+    -->
+  </group>
+
+  <!-- 第二个实例 -->
+  <group ns="sim2">
+    <node pkg="turtlesim" type="turtlesim_node" name="turtlesim_node" output="screen">
+      <param name="background_r" value="255"/>
+      <param name="background_g" value="200"/>
+      <param name="background_b" value="160"/>
+    </node>
+
+    <!--
+    <node pkg="turtlesim" type="turtle_teleop_key" name="teleop" output="screen">
+      <remap from="turtle1/cmd_vel" to="/sim2/turtle1/cmd_vel"/>
+      <remap from="/turtle1/cmd_vel" to="/sim2/turtle1/cmd_vel"/>
+    </node>
+    -->
+  </group>
+</launch>

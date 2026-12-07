@@ -1,0 +1,15 @@
+# 任务 4.4 要求在 CMakeLists.txt 末尾追加 catkin_install_python 一行
+# （作用：catkin_make 时把这些脚本安装到 devel/install 空间的 lib/<包名>/ 目录，
+#  rosrun 通过它找到可执行文件；不加也能用绝对路径运行，但不符合工程规范）
+
+catkin_install_python(PROGRAMS
+  scripts/hello_ros.py
+  scripts/talker.py
+  scripts/listener.py
+  scripts/draw_circle.py
+  DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
+
+# ---------- 下面是 catkin_create_pkg 自动生成的关键行，供核对，不需要重复添加 ----------
+# find_package(catkin REQUIRED COMPONENTS rospy std_msgs)
+# catkin_package()
