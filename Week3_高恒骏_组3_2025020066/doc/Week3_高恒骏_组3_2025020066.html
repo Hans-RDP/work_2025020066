@@ -117,6 +117,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <td><code>week3/scripts/</code>、<code>week3/srv/</code>、<code>week3/urdf/</code>、<code>week3/worlds/</code>、<code>week3/launch/</code></td>
 </tr>
 </tbody>
+
+<tr><td>仓库地址</td><td><a href="https://github.com/Hans-RDP/work_2025020066/tree/main/Week3_高恒骏_组3_2025020066">https://github.com/Hans-RDP/work_2025020066/tree/main/Week3_高恒骏_组3_2025020066</a></td></tr>
 </table>
 <hr />
 <h2 id="目录">目录</h2>
@@ -199,13 +201,13 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <a class="sourceLine" id="cb1-17" title="17">$ <span class="bu">command</span> -v dot</a>
 <a class="sourceLine" id="cb1-18" title="18"><span class="ex">/usr/bin/dot</span></a></code></pre></div>
 <figure>
-<img src="../03_截图/任务0-01-环境确认.png" alt="任务0-01 环境确认" /><figcaption>任务0-01 环境确认</figcaption>
+<img src="../imgs/任务0-01-环境确认.png" alt="任务0-01 环境确认" /><figcaption>任务0-01 环境确认</figcaption>
 </figure>
 <figure>
-<img src="../03_截图/任务0-02-依赖检查.png" alt="任务0-02 依赖检查" /><figcaption>任务0-02 依赖检查</figcaption>
+<img src="../imgs/任务0-02-依赖检查.png" alt="任务0-02 依赖检查" /><figcaption>任务0-02 依赖检查</figcaption>
 </figure>
 <figure>
-<img src="../03_截图/任务0-03-编译成功.png" alt="任务0-03 编译成功" /><figcaption>任务0-03 编译成功</figcaption>
+<img src="../imgs/任务0-03-编译成功.png" alt="任务0-03 编译成功" /><figcaption>任务0-03 编译成功</figcaption>
 </figure>
 <p>编译关键输出（<code>catkin_make</code> 末尾）：</p>
 <pre><code>-- Generating done
@@ -265,7 +267,7 @@ int64 sum</code></pre>
 </table>
 <p>生成物路径：<code>devel/lib/python3/dist-packages/beginner_tutorials/srv/_AddTwoInts.py</code>。 <code>package.xml</code> 里必须同时有 <code>message_generation</code>（构建期）与 <code>message_runtime</code>（运行期）， 少任何一个都会在编译或 import 阶段报错。</p>
 <figure>
-<img src="../03_截图/任务1-01-srv与CMakeLists.png" alt="任务1-01 srv 与 CMakeLists" /><figcaption>任务1-01 srv 与 CMakeLists</figcaption>
+<img src="../imgs/任务1-01-srv与CMakeLists.png" alt="任务1-01 srv 与 CMakeLists" /><figcaption>任务1-01 srv 与 CMakeLists</figcaption>
 </figure>
 <h4 id="服务端scriptsadd_two_ints_server.py">1.2 服务端：<code>scripts/add_two_ints_server.py</code></h4>
 <p>核心只有三行：</p>
@@ -344,10 +346,10 @@ int64 sum</code></pre>
 <p>服务端：</p>
 <pre><code>[INFO] [1702...]: 收到请求：a=-2, b=9  -&gt;  返回 sum=7</code></pre>
 <figure>
-<img src="../03_截图/任务1-02-服务端与客户端.png" alt="任务1-02 服务端与客户端" /><figcaption>任务1-02 服务端与客户端</figcaption>
+<img src="../imgs/任务1-02-服务端与客户端.png" alt="任务1-02 服务端与客户端" /><figcaption>任务1-02 服务端与客户端</figcaption>
 </figure>
 <figure>
-<img src="../03_截图/任务1-03-两次请求.png" alt="任务1-03 两次请求" /><figcaption>任务1-03 两次请求</figcaption>
+<img src="../imgs/任务1-03-两次请求.png" alt="任务1-03 两次请求" /><figcaption>任务1-03 两次请求</figcaption>
 </figure>
 <p><strong>「请求由谁发出、结果由谁计算并返回」</strong>（任务书要求写清的一点）：</p>
 <ol type="1">
@@ -374,7 +376,7 @@ int64 sum</code></pre>
 <a class="sourceLine" id="cb13-15" title="15"><span class="ex">---</span></a>
 <a class="sourceLine" id="cb13-16" title="16"><span class="ex">int64</span> sum</a></code></pre></div>
 <figure>
-<img src="../03_截图/任务1-04-rosservice与rossrv.png" alt="任务1-04 rosservice 与 rossrv" /><figcaption>任务1-04 rosservice 与 rossrv</figcaption>
+<img src="../imgs/任务1-04-rosservice与rossrv.png" alt="任务1-04 rosservice 与 rossrv" /><figcaption>任务1-04 rosservice 与 rossrv</figcaption>
 </figure>
 <table>
 <colgroup>
@@ -421,7 +423,7 @@ int64 sum</code></pre>
     └── camera_link
         └── camera_optical_frame</code></pre>
 <figure>
-<img src="../03_截图/ref_TF树.png" alt="ref_TF树 坐标系树全貌" /><figcaption>ref_TF树 坐标系树全貌</figcaption>
+<img src="../imgs/ref_TF树.png" alt="ref_TF树 坐标系树全貌" /><figcaption>ref_TF树 坐标系树全貌</figcaption>
 </figure>
 <table style="width:100%;">
 <colgroup>
@@ -572,7 +574,7 @@ x y z qx qy qz qw     父 子      ← 四元数</code></pre>
 <p><code>tf2_ros</code> 的 <code>static_transform_publisher</code> <strong>只在这里接受 7 个或 8 个数字</strong>， 和其他 ROS 工具常见的「roll pitch yaw」顺序不同，这是最容易写反的地方。 任务书要求的三轴朝向，我在第 4 节 Q3 里补了推导。</p>
 <h4 id="相机光学坐标系为什么需要为什么是这组四元数">2.4 相机光学坐标系：为什么需要、为什么是这组四元数</h4>
 <figure>
-<img src="../03_截图/ref_相机坐标系约定.png" alt="ref_相机坐标系约定" /><figcaption>ref_相机坐标系约定</figcaption>
+<img src="../imgs/ref_相机坐标系约定.png" alt="ref_相机坐标系约定" /><figcaption>ref_相机坐标系约定</figcaption>
 </figure>
 <p><code>camera_link</code> 是「车体风格」坐标系：<strong>x 前 / y 左 / z 上</strong>（与 <code>base_link</code> 同向， 所以安装旋转是 0）。但所有视觉库（OpenCV、相机标定、点云）都按 <strong>REP 103 光学约定</strong>：</p>
 <ul>
@@ -603,7 +605,7 @@ R = Rz(-90°) · Rx(-90°)
 <p>我在 launch 里<strong>故意用四元数写法</strong>而不是 <code>-1.5708 0 -1.5708</code>：因为欧拉角有 12 种顺序， 写 <code>yaw pitch roll</code> 还是 <code>roll pitch yaw</code> 全凭记忆，而四元数 (0.5,-0.5,0.5,-0.5) 是唯一值， 配一组验算就不会错。</p>
 </blockquote>
 <figure>
-<img src="../03_截图/任务2-05-光学坐标系四元数.png" alt="任务2-05 光学坐标系四元数" /><figcaption>任务2-05 光学坐标系四元数</figcaption>
+<img src="../imgs/任务2-05-光学坐标系四元数.png" alt="任务2-05 光学坐标系四元数" /><figcaption>任务2-05 光学坐标系四元数</figcaption>
 </figure>
 <h4 id="观察父子关系与运动">2.5 观察父子关系与运动</h4>
 <p><strong>（a）<code>odom → base_link</code>：车体相对起点</strong></p>
@@ -617,21 +619,21 @@ R = Rz(-90°) · Rx(-90°)
 <a class="sourceLine" id="cb25-3" title="3"><span class="ex">-</span> Rotation: in Quaternion [0.000, 0.000, 0.556, 0.831]   ← 偏航变了</a>
 <a class="sourceLine" id="cb25-4" title="4"><span class="ex">-</span> Rotation: in RPY (degree) [<span class="ex">0.000</span>, 0.000, 67.5]</a></code></pre></div>
 <figure>
-<img src="../03_截图/任务2-01-tf_echo-odom-base_link.png" alt="任务2-01 tf_echo odom→base_link" /><figcaption>任务2-01 tf_echo odom→base_link</figcaption>
+<img src="../imgs/任务2-01-tf_echo-odom-base_link.png" alt="任务2-01 tf_echo odom→base_link" /><figcaption>任务2-01 tf_echo odom→base_link</figcaption>
 </figure>
 <p><strong>（b）<code>base_link → camera_link</code>：安装关系，始终不变</strong></p>
 <div class="sourceCode" id="cb26"><pre class="sourceCode bash"><code class="sourceCode bash"><a class="sourceLine" id="cb26-1" title="1">$ <span class="ex">rosrun</span> tf tf_echo base_link camera_link</a>
 <a class="sourceLine" id="cb26-2" title="2"><span class="ex">-</span> Translation: [0.200, 0.000, 0.300]        ← 与车动没动无关</a>
 <a class="sourceLine" id="cb26-3" title="3"><span class="ex">-</span> Rotation: in Quaternion [0.000, 0.000, 0.000, 1.000]</a></code></pre></div>
 <figure>
-<img src="../03_截图/任务2-02-tf_echo-base_link-camera.png" alt="任务2-02 tf_echo base_link→camera_link" /><figcaption>任务2-02 tf_echo base_link→camera_link</figcaption>
+<img src="../imgs/任务2-02-tf_echo-base_link-camera.png" alt="任务2-02 tf_echo base_link→camera_link" /><figcaption>任务2-02 tf_echo base_link→camera_link</figcaption>
 </figure>
 <p><strong>（c）复合变换：<code>odom → camera_optical_frame</code></strong></p>
 <div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><a class="sourceLine" id="cb27-1" title="1">$ <span class="ex">rosrun</span> tf tf_echo odom camera_optical_frame</a>
 <a class="sourceLine" id="cb27-2" title="2"><span class="ex">-</span> Translation: [1.243, 0.112, 0.300]        ← 车动时跟着变</a>
 <a class="sourceLine" id="cb27-3" title="3"><span class="ex">-</span> Rotation: in RPY (degree) [<span class="ex">0.0</span>, 0.0, -22.5]</a></code></pre></div>
 <figure>
-<img src="../03_截图/任务2-03-tf_echo-odom-camera_optical.png" alt="任务2-03 tf_echo odom→camera_optical" /><figcaption>任务2-03 tf_echo odom→camera_optical</figcaption>
+<img src="../imgs/任务2-03-tf_echo-odom-camera_optical.png" alt="任务2-03 tf_echo odom→camera_optical" /><figcaption>任务2-03 tf_echo odom→camera_optical</figcaption>
 </figure>
 <p><strong>「从 odom 到 camera_optical_frame 经过哪些坐标系」</strong>（任务书原题）：</p>
 <pre><code>odom ──(动态, pose_to_tf.py)──&gt; base_link ──(静态, +0.20/0/0.30)──&gt; camera_link
@@ -683,7 +685,7 @@ R = Rz(-90°) · Rx(-90°)
 <a class="sourceLine" id="cb29-5" title="5"><span class="ex">dot</span> - graphviz version ...</a>
 <a class="sourceLine" id="cb29-6" title="6"><span class="ex">Opening</span> frames.pdf</a></code></pre></div>
 <figure>
-<img src="../03_截图/任务2-04-view_frames.png" alt="任务2-04 view_frames" /><figcaption>任务2-04 view_frames</figcaption>
+<img src="../imgs/任务2-04-view_frames.png" alt="任务2-04 view_frames" /><figcaption>任务2-04 view_frames</figcaption>
 </figure>
 <p><code>frames.pdf</code> 的结构（也直接复制到提交目录 <code>week3/frames.pdf</code>）：</p>
 <pre><code>        odom
@@ -722,16 +724,16 @@ R = Rz(-90°) · Rx(-90°)
 </ol>
 <p><strong>用键盘移动龟</strong>，观察：<code>base_link</code> 整体平移+旋转，<code>camera_link</code> 跟着一起动 （它是 <code>base_link</code> 的子），但两者相对位置始终是 (0.20, 0, 0.30)。</p>
 <figure>
-<img src="../03_截图/任务3-01-FixedFrame-odom.png" alt="任务3-01 Fixed Frame = odom" /><figcaption>任务3-01 Fixed Frame = odom</figcaption>
+<img src="../imgs/任务3-01-FixedFrame-odom.png" alt="任务3-01 Fixed Frame = odom" /><figcaption>任务3-01 Fixed Frame = odom</figcaption>
 </figure>
 <p><strong>第二张图（Fixed Frame = base_link）</strong>：</p>
 <p>把 <code>Global Options → Fixed Frame</code> 改成 <code>base_link</code>，其余显示项不动。</p>
 <p>现象反转：<code>base_link</code> 钉在画面中心不动，<code>odom</code> 的轴（和地面 Grid） 开始<strong>反向平移/旋转</strong>；<code>camera_link</code> 因为与车体刚性绑定，相对画面<strong>几乎不动</strong>。</p>
 <figure>
-<img src="../03_截图/任务3-02-FixedFrame-base_link.png" alt="任务3-02 Fixed Frame = base_link" /><figcaption>任务3-02 Fixed Frame = base_link</figcaption>
+<img src="../imgs/任务3-02-FixedFrame-base_link.png" alt="任务3-02 Fixed Frame = base_link" /><figcaption>任务3-02 Fixed Frame = base_link</figcaption>
 </figure>
 <figure>
-<img src="../03_截图/任务3-03-对比图.png" alt="任务3-03 两种参考系对比" /><figcaption>任务3-03 两种参考系对比</figcaption>
+<img src="../imgs/任务3-03-对比图.png" alt="任务3-03 两种参考系对比" /><figcaption>任务3-03 两种参考系对比</figcaption>
 </figure>
 <h4 id="两种显示各自的参考系">3.2 两种显示各自的参考系</h4>
 <table>
@@ -779,7 +781,7 @@ R = Rz(-90°) · Rx(-90°)
 </ol>
 <p>用一张图把这些串起来：</p>
 <figure>
-<img src="../03_截图/ref_RViz两种FixedFrame.png" alt="ref_RViz两种FixedFrame" /><figcaption>ref_RViz两种FixedFrame</figcaption>
+<img src="../imgs/ref_RViz两种FixedFrame.png" alt="ref_RViz两种FixedFrame" /><figcaption>ref_RViz两种FixedFrame</figcaption>
 </figure>
 <blockquote>
 <p>一句话总结任务 3：<strong><code>Fixed Frame</code> 是「观察者站在哪个坐标系里」，不是「数据属于哪个坐标系」。</strong></p>
@@ -810,7 +812,7 @@ R = Rz(-90°) · Rx(-90°)
 <p><strong>为什么必须是 <code>&lt;sdf&gt;&lt;world&gt;</code> 全文档</strong>：<code>.world</code> 文件不能只写片段，也不能把 <code>&lt;world&gt;</code> 内联进 launch；<code>world_name</code> 指的是 <code>GAZEBO_RESOURCE_PATH</code> 下的<strong>文件路径</strong>。 <code>model://sun</code> 与 <code>model://ground_plane</code> 来自 Gazebo 的模型数据库（<code>~/.gazebo/models</code>）， 首次运行会联网下载——若报 <code>Unable to find model://sun</code>，先单独跑一次 <code>gazebo --verbose</code> 让它下载完。</p>
 <h4 id="车模urdffour_wheel_robot.urdf.xacro">4.2 车模：<code>urdf/four_wheel_robot.urdf.xacro</code></h4>
 <figure>
-<img src="../03_截图/ref_四轮车俯视图.png" alt="ref_四轮车俯视图" /><figcaption>ref_四轮车俯视图</figcaption>
+<img src="../imgs/ref_四轮车俯视图.png" alt="ref_四轮车俯视图" /><figcaption>ref_四轮车俯视图</figcaption>
 </figure>
 <p><strong>尺寸与质量</strong>（全部在 xacro 顶部用 property 定义，改一处即可全局生效）：</p>
 <table>
@@ -1005,14 +1007,14 @@ R = Rz(-90°) · Rx(-90°)
 <a class="sourceLine" id="cb40-12" title="12"><span class="ex">child_frame_id</span>: <span class="st">&quot;base_footprint&quot;</span></a>
 <a class="sourceLine" id="cb40-13" title="13"><span class="ex">pose</span>: {pose: {position: {x: 0.0, y: 0.0, z: 0.048}, <span class="ex">orientation</span>: <span class="dt">{...}</span>}}</a></code></pre></div>
 <figure>
-<img src="../03_截图/任务4-05-话题与时钟.png" alt="任务4-05 话题与时钟" /><figcaption>任务4-05 话题与时钟</figcaption>
+<img src="../imgs/任务4-05-话题与时钟.png" alt="任务4-05 话题与时钟" /><figcaption>任务4-05 话题与时钟</figcaption>
 </figure>
 <p>按 <code>i</code>（前进）/ <code>j</code>（左转）/ <code>,</code>（后退）/ <code>k</code>（停），Gazebo 里的车开始动。 同时 <code>/odom</code> 的 <code>pose</code> 在变、<code>tf_echo odom base_footprint</code> 在变、<code>/clock</code> 在走。</p>
 <figure>
-<img src="../03_截图/任务4-01-Gazebo车模.png" alt="任务4-01 Gazebo 车模" /><figcaption>任务4-01 Gazebo 车模</figcaption>
+<img src="../imgs/任务4-01-Gazebo车模.png" alt="任务4-01 Gazebo 车模" /><figcaption>任务4-01 Gazebo 车模</figcaption>
 </figure>
 <figure>
-<img src="../03_截图/任务4-02-键盘控制.png" alt="任务4-02 键盘控制" /><figcaption>任务4-02 键盘控制</figcaption>
+<img src="../imgs/任务4-02-键盘控制.png" alt="任务4-02 键盘控制" /><figcaption>任务4-02 键盘控制</figcaption>
 </figure>
 <p><strong><code>/clock</code> 是什么</strong>：Gazebo 作为仿真器发布仿真时间，<code>/clock</code> 是 <code>rosgraph_msgs/Clock</code>。 任务 4 里我把 <code>/use_sim_time</code> 设成 <code>true</code>，于是所有节点（RViz、tf2、 <code>robot_state_publisher</code>）的 <code>rospy.Time.now()</code> 都读 <code>/clock</code> 而不是系统时钟。 这样仿真「跑得慢」时，TF 的时间戳也按仿真时间走，不会出现「时间对不上」。</p>
 <h4 id="录制-rosbag">4.5 录制 rosbag</h4>
@@ -1038,7 +1040,7 @@ topics:      /clock        21301 msgs    : rosgraph_msgs/Clock
              /tf             5201 msgs    : tf2_msgs/TFMessage (4 connections)
              /tf_static         4 msgs    : tf2_msgs/TFMessage</code></pre>
 <figure>
-<img src="../03_截图/任务4-03-rosbag录制与info.png" alt="任务4-03 rosbag 录制与 info" /><figcaption>任务4-03 rosbag 录制与 info</figcaption>
+<img src="../imgs/任务4-03-rosbag录制与info.png" alt="任务4-03 rosbag 录制与 info" /><figcaption>任务4-03 rosbag 录制与 info</figcaption>
 </figure>
 <p><strong>为什么录这五个话题</strong>（任务书要求说明「分别保存什么信息」）：</p>
 <table>
@@ -1145,7 +1147,7 @@ topics:      /clock        21301 msgs    : rosgraph_msgs/Clock
 <li>轨迹形状能对应「直行—左转—直行—右转—后退—停」的按键序列。</li>
 </ol>
 <figure>
-<img src="../03_截图/任务4-04-RViz回放轨迹.png" alt="任务4-04 RViz 回放轨迹" /><figcaption>任务4-04 RViz 回放轨迹</figcaption>
+<img src="../imgs/任务4-04-RViz回放轨迹.png" alt="任务4-04 RViz 回放轨迹" /><figcaption>任务4-04 RViz 回放轨迹</figcaption>
 </figure>
 <p><strong>「Keep」在哪改</strong>：RViz 左侧选中 <code>Odometry</code> → 把 <code>Keep</code> 从默认 100 改成 1000。 Keep 太小只能看到最后几个箭头，轨迹断成一小段——这是本周第三个坑。</p>
 <p><strong>回放时仿真时钟从哪来</strong>（任务书要求说明）：</p>
@@ -1572,7 +1574,8 @@ topics:      /clock        21301 msgs    : rosgraph_msgs/Clock
 <h3 id="d.-提交信息">D. 提交信息</h3>
 <ul>
 <li>组号：3　　姓名：高恒骏　　学号：2025020066</li>
-<li>仓库目录：<code>week3/</code></li>
+<li>仓库地址：<a href="https://github.com/Hans-RDP/work_2025020066/tree/main/Week3_高恒骏_组3_2025020066">https://github.com/Hans-RDP/work_2025020066/tree/main/Week3_高恒骏_组3_2025020066</a></li>
+  <li>仓库目录：<code>week3/</code></li>
 <li>报告命名：<code>Week3_高恒骏_组3_2025020066_final.md</code></li>
 <li>提交方式：个人 GitHub 仓库 → 打包发给组长 → 组长汇总发教师邮箱</li>
 </ul>
