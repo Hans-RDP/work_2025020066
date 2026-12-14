@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+  Week3 任务 4.4：关闭 Gazebo 后，用 RVIz 回放 rosbag，观察车体坐标系移动与历史轨迹。
+
+  核心设置（任务书要求）：
+      * /use_sim_time = true（必须！否则回放的 TF 时间戳全在「未来/过去」，报 extrapolation 错误）
+      * Fixed Frame = odom
+      * 添加 TF 显示 + 订阅 /odom 的 Odometry 显示，Odometry 的 Keep 设大（默认 100 帧），
+        保留多帧位姿才能连成历史轨迹
+
+  用法（先按 00_完整流程.md 任务 4.4 的顺序关掉 Gazebo、播 bag）：
+      roslaunch beginner_tutorials replay_rviz.launch bag:=/home/你的用户名/Week3/bags/four_wheel_motion.bag
+      # 或分终端手动：
+      #   rosbag play 加上 clock 选项  bags/four_wheel_motion.bag
+      #   rviz -d src/beginner_tutorials/rviz/week3_odom.rviz
+-->
+<launch>
+  <param name="/use_sim_time" value="true"/>
+
+  <!-- 默认不自动播 bag，由用户控制时机；bag 路径给空则只开 RViz -->
+  <arg name="bag" default=""/>
+  <arg name="rate" default="1.0"/>
+
+  <group if="$(eval arg('bag') != '')">
+    <node pkg="rosbag" type="play" name="player" output="screen"
+          args="--clock -r $(arg rate) $(arg bag)"/>
+  </group>
+
+  <node pkg="rviz" type="rviz" name="rviz" output="screen"
+        args="-d $(find beginner_tutorials)/rviz/week3_odom.rviz"/>
+</launch>

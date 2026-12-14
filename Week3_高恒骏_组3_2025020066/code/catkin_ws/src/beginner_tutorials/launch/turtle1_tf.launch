@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+  Week3 任务 2：一键启动 Turtle + 动态 TF（任务书要求「按 Week 2 的方式」可 rosrun/roslaunch 启动）
+
+  用法：
+      roslaunch beginner_tutorials turtle1_tf.launch
+  若 turtlesim 已经单独启动过，用下面这个避免重复开窗口：
+      roslaunch beginner_tutorials turtle1_tf.launch start_turtlesim:=false
+-->
+<launch>
+  <!-- 系统时间（任务书：任务 2/3 用系统时间，不用 Gazebo 仿真时钟） -->
+  <param name="/use_sim_time" value="false"/>
+
+  <arg name="start_turtlesim" default="true"/>
+  <arg name="start_teleop"   default="true"/>
+
+  <!-- 1) 小乌龟仿真节点 -->
+  <node if="$(arg start_turtlesim)" pkg="turtlesim" type="turtlesim_node" name="turtlesim"
+        output="screen"/>
+
+  <!-- 2) 键盘控制（需要终端焦点，因此 launch 里用 xterm；不想自动开可设 start_teleop:=false 自己开终端） -->
+  <node if="$(arg start_teleop)" pkg="turtlesim" type="turtle_teleop_key" name="turtle_teleop_key"
+        output="screen" launch-prefix="xterm -e"/>
+
+  <!-- 3) 动态 TF：订阅 /turtle1/pose，发布 odom -> base_link -->
+  <node pkg="beginner_tutorials" type="pose_to_tf.py" name="pose_to_tf" output="screen">
+    <param name="pose_topic"   value="/turtle1/pose"/>
+    <param name="parent_frame" value="odom"/>
+    <param name="child_frame"  value="base_link"/>
+  </node>
+</launch>

@@ -1,0 +1,89 @@
+<?xml version="1.0" ?>
+<!--
+  Week3 任务 4.1：week3.world —— 从 Gazebo 空世界另存而来的「简单场景」
+
+  任务书原文：「从 Gazebo 空世界开始，保存一份简单场景到 worlds/week3.world，通过 world_name 重载。」
+
+  制作过程（报告里要写）：
+      1) gazebo                          # 打开 Gazebo Classic 空世界（默认 worlds/empty.world）
+      2) 在 GUI 里 Insert 太阳/地面；本文件已用 <include> 显式写入，等价且可复现
+      3) File -> Save World As...  ->  worlds/week3.world   （workspace 里）
+      4) 重载： roslaunch beginner_tutorials gazebo_four_wheel.launch
+               （launch 内 world_name 指向本文件）
+
+  为什么必须 include sun 和 ground_plane：
+      空世界只有蓝天、没有地面，车一加载就无限下坠；没有 sun（或 light）则一片漆黑。
+      这两个模型来自 gazebo 自带的 models 数据库，由 gazebo_ros 的 launch 脚本
+      通过 GAZEBO_MODEL_PATH 提供；若报 "Unable to find model://sun"，
+      执行一次 gazebo 让 ~/.gazebo/models 下载好，或 sudo apt install gazebo11-common。
+-->
+<sdf version="1.6">
+  <world name="week3_world">
+
+    <!-- ============ 光照 ============ -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- 一个柔和的补光，避免背光面全黑（可选，删掉也不影响运行） -->
+    <light type="directional" name="fill_light">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.35 0.35 0.40 1</diffuse>
+      <specular>0.05 0.05 0.05 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.6 0.3 -0.7</direction>
+    </light>
+
+    <!-- ============ 地面 ============
+         地面摩擦系数由 ground_plane 模型自带（mu=1），轮子 mu 见 URDF。
+         轨迹在 Gazebo GUI 里看不到，要靠 rosbag + RViz Odometry 回放才看得到（任务 4.4）。 -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- 可选：摆两个路标，便于肉眼判断车到底动了多远（不影响 rosbag 数据） -->
+    <model name="marker_cone_1">
+      <static>true</static>
+      <pose>1.0 0.0 0.10 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.05</radius><length>0.20</length></cylinder></geometry>
+          <material><script><name>Gazebo/Orange</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="marker_cone_2">
+      <static>true</static>
+      <pose>0.0 1.0 0.10 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.05</radius><length>0.20</length></cylinder></geometry>
+          <material><script><name>Gazebo/Orange</name></script></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============ 物理参数 ============
+         默认 real_time_update_rate=1000 Hz、max_step_size=0.001 s，
+         对应 ratio 1.0（仿真时间≈真实时间）。本周不需要改；若机器卡顿，
+         可把 max_step_size 调大或 real_time_update_rate 调小（代价是精度下降）。 -->
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>true</shadows>
+    </scene>
+  </world>
+</sdf>

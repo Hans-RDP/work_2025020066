@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<!--
+  Week3 任务 4：Gazebo 仿真四轮车（world + 车模 + 驱动 + 键盘控制）
+
+  用法：
+      roslaunch beginner_tutorials gazebo_four_wheel.launch
+      roslaunch beginner_tutorials gazebo_four_wheel.launch start_teleop:=false   # 自己开终端跑 teleop
+      roslaunch beginner_tutorials gazebo_four_wheel.launch gui:=false           # 无界面（省资源）
+
+  启动后检查（任务书 4.2 的观察项）：
+      rostopic list | grep -E 'cmd_vel|odom|clock|joint_states'
+      rostopic hz /clock                    # 仿真时钟在走（约 1000 Hz 上限，实际看算力）
+      rostopic echo /odom                   # 车动时 pose 变化
+      rosrun tf tf_echo odom base_footprint  # 车动时平移变化
+      rosrun tf tf_echo base_footprint base_link  # 固定值：z=0.05
+-->
+<launch>
+  <!-- 任务书要求：任务 4 用仿真时钟。/use_sim_time 由 empty_world.launch 的
+       use_sim_time 参数统一设置，这里不再重复写，避免两处不一致。 -->
+
+  <arg name="world_name"   default="$(find beginner_tutorials)/worlds/week3.world"/>
+  <arg name="paused"       default="false"/>
+  <arg name="gui"          default="true"/>
+  <arg name="start_teleop" default="true"/>
+  <arg name="xacro_file"   default="$(find beginner_tutorials)/urdf/four_wheel_robot.urdf.xacro"/>
+
+  <!-- ============ 1) 用 world_name 重载本周保存的场景 ============ -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name"   value="$(arg world_name)"/>
+    <arg name="paused"       value="$(arg paused)"/>
+    <arg name="gui"          value="$(arg gui)"/>
+    <arg name="use_sim_time" value="true"/>
+  </include>
+
+  <!-- ============ 2) xacro -> URDF 字符串，放进参数服务器 ============ -->
+  <param name="robot_description" command="$(find xacro)/xacro $(arg xacro_file)"/>
+
+  <!-- ============ 3) 把车生成到 Gazebo 里 ============
+       -urdf 表示从参数服务器取 URDF；-param 是参数名；-z 给 0.06 让它略微离开地面
+       然后靠重力落地，避免初始穿透。 -->
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_four_wheel_robot" output="screen"
+        args="-urdf -param robot_description -model four_wheel_robot -x 0 -y 0 -z 0.06"/>
+
+  <!-- ============ 4) 关节状态 -> TF ============
+       /joint_states 由 URDF 里的 gazebo_ros_joint_state_publisher 插件发布（真实轮子转角）。
+       该插件默认把话题放在 /four_wheel_robot/joint_states 下（命名空间取模型名），
+       URDF 里已给 robotNamespace="/"，因此落在 /joint_states；若你的 Noetic 版本上
+       仍跑到 /four_wheel_robot/joint_states，用一条命令行 remap 即可：
+           rosrun topic_tools relay /four_wheel_robot/joint_states /joint_states
+       或在 URDF 插件里加 <remapping>joint_states:=/joint_states</remapping>。
+
+       层级链（任务 4 的 TF 树）：
+           odom ──(驱动插件 broadcastTF)──> base_footprint ──(URDF fixed)──> base_link
+                                                              ├── 4 个 wheel
+                                                              ├── laser / imu_link
+                                                              └── camera_link -> camera_optical_frame
+       注意：odom 的 TF 由 Gazebo 驱动插件发布，不要再用 static_transform_publisher 发一份，
+       否则同一对父/子坐标系有两个发布者，RViz 里车会抖动或跳变。
+
+       若把本 launch 用于纯 RViz 查看（不开 Gazebo），把下面注释掉的 joint_state_publisher 打开即可。 -->
+  <node pkg="robot_state_publisher" type="robot_state_publisher" name="robot_state_publisher">
+    <param name="publish_frequency" value="30.0"/>
+  </node>
+
+  <!--
+  <node pkg="joint_state_publisher" type="joint_state_publisher" name="joint_state_publisher">
+    <param name="use_gui" value="false"/>
+    <param name="rate"    value="30"/>
+  </node>
+  -->
+
+  <!-- ============ 5) 键盘控制 ============
+       teleop_twist_keyboard 向 /cmd_vel 发布 geometry_msgs/Twist；
+       按下按键前必须在终端里选中该窗口（launch-prefix 用 xterm 就是为了让它有独立焦点）。
+       速度键：i 前进 / , 后退 / j 左转 / l 右转 / k 停 / u o m . 斜向。 -->
+  <node if="$(arg start_teleop)" pkg="teleop_twist_keyboard" type="teleop_twist_keyboard"
+        name="teleop_twist_keyboard" output="screen" launch-prefix="xterm -e">
+    <remap from="cmd_vel" to="/cmd_vel"/>
+  </node>
+
+  <!-- ============ 6) 可选的 RViz（任务 4.4 的 RViz 检查在关闭 Gazebo 后做，这里默认不开） ============ -->
+  <!--
+  <node pkg="rviz" type="rviz" name="rviz" args="-d $(find beginner_tutorials)/rviz/week3_odom.rviz"/>
+  -->
+</launch>

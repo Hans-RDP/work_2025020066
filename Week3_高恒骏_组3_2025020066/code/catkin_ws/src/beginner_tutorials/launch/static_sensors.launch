@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!--
+  Week3 任务 2.2：传感器的静态 TF（三维安装关系）
+
+  坐标系树：
+      odom
+      └── base_link                 ← 任务 2.1 的脚本动态发布（本文件不涉及）
+          ├── laser                 ← 本文件：雷达
+          ├── imu_link              ← 本文件：IMU
+          └── camera_link           ← 本文件：相机（沿 X 前移 0.20 m，沿 Z 上移 0.30 m，方向与车体一致）
+              └── camera_optical_frame   ← 本文件：按 REP 103 旋转（z 前 / x 右 / y 下）
+
+  用法：
+      rosrun tf2_ros static_transform_publisher ...   # 单条命令（见 00_完整流程.md）
+      roslaunch beginner_tutorials static_sensors.launch   # 推荐，一次发全
+
+  说明：
+    * 静态变换只在启动时发一次，但 /tf_static 是 latched（锁存）话题，后启动的
+      订阅者（tf_echo / RViz / view_frames）仍能立刻拿到，不需要 TF 频率。
+    * 参数顺序（tf2_ros 命令行）：x y z yaw pitch roll 父 子
+      注意是 yaw pitch roll（Z-Y-X 内旋），不是 roll pitch yaw！
+    * 也可写成四元数形式：x y z qx qy qz qw 父 子
+-->
+<launch>
+  <param name="/use_sim_time" value="false"/>
+
+  <!-- ============ 1) 雷达 laser ============
+       自选安装位姿：位于车体中心正上方 0.25 m，扫描面水平，朝向与车体一致。
+       现实等价：2D 激光雷达装在车顶中部。 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="tf_base_to_laser"
+        args="0 0 0.25 0 0 0 base_link laser"/>
+
+  <!-- ============ 2) IMU imu_link ============
+       自选安装位姿：位于车体中心后方 0.05 m、上方 0.12 m，方向与车体一致
+       （REP 103 约定 IMU 的 x 前 / y 左 / z 上，与 base_link 相同，便于直接读角速度）。 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="tf_base_to_imu"
+        args="-0.05 0 0.12 0 0 0 base_link imu_link"/>
+
+  <!-- ============ 3) 相机 camera_link ============
+       任务书指定：沿车体 X 轴前移 0.20 m，沿 Z 轴上移 0.30 m，安装方向与车体一致
+       （即相机光轴朝车体 +X 前方，图像「上」对应车体 +Z 上方）。
+       参数：x=0.20 y=0.00 z=0.30  yaw=0 pitch=0 roll=0 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="tf_base_to_camera"
+        args="0.20 0 0.30 0 0 0 base_link camera_link"/>
+
+  <!-- ============ 4) 相机光学坐标系 camera_optical_frame ============
+       REP 103 规定光学坐标系：z 轴沿光轴指向前方、x 轴指向图像右侧、y 轴指向图像下方。
+       camera_link 是「车体风格」坐标系（x 前 / y 左 / z 上），两者差一个固定旋转：
+           R = Rz(-90°) · Rx(-90°)      （先绕 X 转 -90°，再绕 Z 转 -90°）
+       对应 yaw=-90°, pitch=0, roll=-90°；对应四元数 (qx,qy,qz,qw)=(0.5,-0.5,0.5,-0.5)。
+       这里用四元数写法，避免读者把欧拉角顺序记错。
+       （改用欧拉角写法等价于：args="0 0 0 -1.5707963 0 -1.5707963 camera_link camera_optical_frame"） -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="tf_camera_to_optical"
+        args="0 0 0 0.5 -0.5 0.5 -0.5 camera_link camera_optical_frame"/>
+</launch>

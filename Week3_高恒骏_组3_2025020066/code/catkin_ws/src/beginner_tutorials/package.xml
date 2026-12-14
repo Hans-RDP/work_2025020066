@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>beginner_tutorials</name>
+  <version>0.1.0</version>
+  <description>
+    Week3 实验：ROS 服务（AddTwoInts）+ TF 坐标变换 + Gazebo 四轮车。
+    在 Week2 的 beginner_tutorials 基础上追加，原有节点/launch 不受影响。
+  </description>
+
+  <maintainer email="student@example.com">高恒骏</maintainer>
+  <license>BSD</license>
+
+  <!-- 构建工具：本包有 .srv，必须有 message_generation -->
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <!-- 构建期依赖 -->
+  <build_depend>message_generation</build_depend>   <!-- 生成 AddTwoInts 的 Python/C++ 服务代码 -->
+  <build_depend>std_msgs</build_depend>
+
+  <!-- 运行期依赖：生成的 Python 服务类型在运行时需要 message_runtime -->
+  <exec_depend>message_runtime</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>rospy</exec_depend>
+
+  <!-- 任务 2：TF。tf2_ros 提供 TransformBroadcaster / 静态 TF / tf_echo -->
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>turtlesim</exec_depend>
+
+  <!-- 任务 2 校验：view_frames 需要 tf2_tools（脚本调用时不强制，缺少时按任务书 apt 安装） -->
+  <exec_depend>tf2_tools</exec_depend>
+
+  <!-- 任务 4：Gazebo + 四轮驱动插件 + 模型描述 -->
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+
+  <export>
+    <!-- 让 Gazebo 能把本包 share/ 下的 model:// 资源（可选）解析出来 -->
+    <gazebo_ros gazebo_model_path="${prefix}/models"/>
+  </export>
+</package>
