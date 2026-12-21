@@ -1,0 +1,5 @@
+{
+  "coordinate_convention": "laser frame, top view: +x forward, +y left; angles are measured from +x toward +y",
+  "front_wall_x_m": 2.0,
+  "left_wall_y_m": 3.0
+}

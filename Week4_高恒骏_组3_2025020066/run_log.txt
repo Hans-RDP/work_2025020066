@@ -1,0 +1,213 @@
+Week4 full run log
+Command: python code/run_all.py
+
+$ python code/task1_generate_scan.py
+[task1] wrote C:\Users\36305\Documents\deepseek-harness\default-workspace\Week4\results\scan.json (71 beams)
+[task1] frame=laser angle=[-70.0, 70.0] step=2.0 range=[0.2, 4.0]
+[task1] candidates: front=64 left=7 none=0
+[task1] inside raw range (before filtering): 66 / 71
+[task1] trace -> C:\Users\36305\Documents\deepseek-harness\default-workspace\Week4\results\scan_generation_trace.csv
+
+[exit 0]
+
+$ python code/task1_make_anomaly.py
+[task1-anomaly] wrote C:\Users\36305\Documents\deepseek-harness\default-workspace\Week4\results\scan_anomaly.json (11 injected, 71 total beams)
+[task1-anomaly] applied log -> C:\Users\36305\Documents\deepseek-harness\default-workspace\Week4\results\anomaly_injections_applied.csv
+
+[exit 0]
+
+$ python code/task1_filter_scan.py
+[task1-filter] raw: valid 66, rejected 5 {'above_max': 5}
+[task1-filter] raw: valid ids 5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70
+[task1-filter] anomaly: valid 57, rejected 14 {'above_max': 8, 'below_min': 3, 'missing': 3}
+[task1-filter] anomaly: valid ids 6,7,8,9,11,12,13,14,15,16,17,18,19,21,22,23,24,25,26,27,28,29,31,32,33,34,36,37,38,39,40,41,42,43,44,46,47,48,49,51,52,53,54,56,57,58,59,61,62,63,64,65,66,67,68,69,70
+
+[exit 0]
+
+$ python code/task2_points_laser.py
+[task2] wrote points_laser.csv with 66 rows
+[task2] wall counts: front=59, left=7
+[task2] max |wall offset|: front=0.000000000 m, left=0.000000000 m (tolerance 0.001 m)
+[task2] manual beam 45: angle=20.000°, r=2.128356 m, (2.000000, 0.727940), offset=0.000000000 m
+[task2] manual beam 65: angle=60.000°, r=3.464102 m, (1.732051, 3.000000), offset=0.000000000 m
+
+[exit 0]
+
+$ python code/task3_base_transform.py
+[task3] wrote points_base.csv with 66 rows; rows_equal=True, ids_equal=True
+[task3] install: t=(0.25, 0.10) m, yaw=15.000° (0.261799388 rad)
+[task3] inverse beam 65: base hit=(1.146575, 3.446065) -> laser=(1.732050808, 3.000000000), error=4.202e-10 m
+[task3] max round-trip error over all 66 beams = 6.742e-10 m
+
+[exit 0]
+
+$ python code/retest_adjustment.py
+[retest] before: FOV=[-30.0, 30.0] beams=31, valid=31 (front=31, left=0), rejected=0 {}, pass=False
+[retest] after: FOV=[-70.0, 70.0] beams=71, valid=66 (front=59, left=7), rejected=5 {'above_max': 5}, pass=True
+
+[exit 0]
+
+$ python code/make_diagrams.py
+[diagrams] wrote C:\Users\36305\Documents\deepseek-harness\default-workspace\Week4\images\01_scene_dimensions.png
+[diagrams] wrote C:\Users\36305\Documents\deepseek-harness\default-workspace\Week4\images\02_raw_scan.png
+[diagrams] wrote C:\Users\36305\Documents\deepseek-harness\default-workspace\Week4\images\03_anomaly_filter.png
+[diagrams] wrote C:\Users\36305\Documents\deepseek-harness\default-workspace\Week4\images\04_points_laser.png
+[diagrams] wrote C:\Users\36305\Documents\deepseek-harness\default-workspace\Week4\images\06_base_rays.png
+[diagrams] wrote C:\Users\36305\Documents\deepseek-harness\default-workspace\Week4\images\05_frames_install.png
+
+[exit 0]
+
+$ python code/check_week4.py
+
+== 1. Required files ==
+[PASS] exists: input\walls.json
+[PASS] exists: input\scan_settings.json
+[PASS] exists: input\scan_settings_v0.json
+[PASS] exists: input\install.json
+[PASS] exists: input\anomaly_plan.csv
+[PASS] exists: results\scan.json
+[PASS] exists: results\scan_anomaly.json
+[PASS] exists: results\scan_generation_trace.csv
+[PASS] exists: results\anomaly_injections_applied.csv
+[PASS] exists: results\filter_records_raw.csv
+[PASS] exists: results\filter_records_anomaly.csv
+[PASS] exists: results\valid_beam_ids_raw.txt
+[PASS] exists: results\valid_beam_ids_anomaly.txt
+[PASS] exists: results\rejected_beams_raw.csv
+[PASS] exists: results\rejected_beams_anomaly.csv
+[PASS] exists: results\filter_summary.json
+[PASS] exists: results\points_laser.csv
+[PASS] exists: results\laser_points_checks.json
+[PASS] exists: results\points_base.csv
+[PASS] exists: results\base_checks.json
+[PASS] exists: results\adjustment_retest.json
+[PASS] figure exists: images/01_scene_dimensions.png
+[PASS] figure exists: images/02_raw_scan.png
+[PASS] figure exists: images/03_anomaly_filter.png
+[PASS] figure exists: images/04_points_laser.png
+[PASS] figure exists: images/05_frames_install.png
+[PASS] figure exists: images/06_base_rays.png
+
+== 2. Raw scan (task 1) ==
+[PASS] scan.json has exactly the six required fields in order
+[PASS] frame_id is laser
+[PASS] angle_min_deg matches settings
+[PASS] angle_increment_deg matches settings
+[PASS] range_min_m matches settings
+[PASS] range_max_m matches settings
+[PASS] scan has 71 beams
+[PASS] all 71 ranges equal independent recomputation (tolerance 1e-9 m)
+[PASS] raw scan has no no-intersection beams
+[PASS] theta=+90 deg skips the front wall (parallel)
+[PASS] theta=0 deg skips the left wall (parallel)
+[PASS] theta=-90 deg has no wall candidate
+[PASS] beam 5 (-60 deg) sits exactly on range_max=4.0 m
+[PASS] upper endpoint is accepted by inclusive rule
+[PASS] theta=0 hits the front wall at r=2.0 m
+
+== 3. Anomaly copy (task 1) ==
+[PASS] anomaly copy applies exactly the 11 planned edits
+[PASS] anomaly plan has 11 edits
+[PASS] beam 25 is a lower-endpoint probe (0.2 m)
+[PASS] beam 65 is an upper-endpoint probe (4.0 m)
+[PASS] beams 5/45/55 are null (missing)
+[PASS] applied injection log has 11 rows
+[PASS] injection log preserves the plan's beam ids and order
+
+== 4. Filtering and beam ids (task 1) ==
+[PASS] raw valid ids are exactly 5..70
+[PASS] anomaly valid ids equal the expected 57-set
+[PASS] raw filter keeps 66 beams
+[PASS] raw filter rejects 5 beams
+[PASS] raw rejects are all above_max
+[PASS] anomaly filter keeps 57 beams
+[PASS] anomaly filter rejects 14 beams
+[PASS] anomaly rejection reasons: above_max 8, below_min 3, missing 3
+[PASS] raw summary lists original valid beam ids
+[PASS] anomaly summary lists original valid beam ids
+[PASS] anomaly rejected ids are complete and sorted
+[PASS] raw valid id file has the original ids
+[PASS] raw filter trace has all 71 beams
+[PASS] raw filter trace keeps beam ids 0..70 in order
+[PASS] raw filter trace decisions match independent classification
+[PASS] raw rejected table lists exactly the rejected beams
+[PASS] raw kept flags agree with id sets
+[PASS] anomaly valid id file has the original ids
+[PASS] anomaly filter trace has all 71 beams
+[PASS] anomaly filter trace keeps beam ids 0..70 in order
+[PASS] anomaly filter trace decisions match independent classification
+[PASS] anomaly rejected table lists exactly the rejected beams
+[PASS] anomaly kept flags agree with id sets
+[PASS] lower and upper endpoint probes are both kept
+
+== 5. Laser points (task 2) ==
+[PASS] points_laser.csv header matches the required order
+[PASS] points_laser.csv has 66 data rows
+[PASS] points_laser.csv keeps original valid beam ids (no renumbering)
+[PASS] every point angle is reconstructed from its original beam_id
+[PASS] all point coordinates match r*cos(theta), r*sin(theta) within 1e-6 m
+[PASS] point wall counts: front 59, left 7
+[PASS] each wall has at least two independent valid points
+[PASS] all points lie within 0.001 m of their walls
+[PASS] wall deviations are at CSV rounding level (< 1e-6 m)
+[PASS] laser checks record 66 rows
+[PASS] laser checks tolerance is 0.001 m
+[PASS] two manual-check beams are recorded
+[PASS] manual-check beams are 45 and 65
+[PASS] manual beam 45 selects the same wall and range
+[PASS] manual beam 45 coordinates match recomputation
+[PASS] manual beam 45 wall offset 0.000000000 m <= 0.001 m
+[PASS] manual beam 45 candidate distances match
+[PASS] manual beam 65 selects the same wall and range
+[PASS] manual beam 65 coordinates match recomputation
+[PASS] manual beam 65 wall offset 0.000000000 m <= 0.001 m
+[PASS] manual beam 65 candidate distances match
+
+== 6. Base-link rays (task 3) ==
+[PASS] points_base.csv header matches the required order
+[PASS] points_base.csv and points_laser.csv both have 66 rows
+[PASS] points_base.csv and points_laser.csv have identical beam ids
+[PASS] installation yaw is non-zero
+[PASS] every ray origin equals the installation translation
+[PASS] all base hit points match t + R(yaw)*p_laser within 1e-6 m
+[PASS] beam 65 inverse transform error 4.202e-10 m <= 0.001 m
+[PASS] base checks confirm row counts and ids
+[PASS] base_checks.json reports all_checks_pass
+[PASS] base_checks.json inverse error equals independent recomputation
+[PASS] max round-trip error 6.742e-10 m matches independent recomputation and is within 0.001 m
+
+== 7. Filter endpoints and adjustment retest ==
+[PASS] 0.2 m is accepted (lower endpoint inclusive)
+[PASS] 4.0 m is accepted (upper endpoint inclusive)
+[PASS] below 0.2 m is rejected
+[PASS] above 4.0 m is rejected
+[PASS] null is rejected as missing
+[PASS] NaN is rejected as not_finite
+[PASS] Inf is rejected as not_finite
+[PASS] boolean is rejected as invalid_type
+[PASS] string is rejected as invalid_type
+[PASS] retest before: 31 beams
+[PASS] retest before: 31 valid, all front wall
+[PASS] retest before: left wall has 0 points and coverage fails
+[PASS] retest after: 71 beams
+[PASS] retest after: 66 valid, 59 front wall
+[PASS] retest after: 7 left-wall points and coverage passes
+[PASS] retest after: 5 above_max rejects
+[PASS] retest after valid ids match final raw scan
+
+== 8. Final report references ==
+[PASS] final report references at least six figures
+[PASS] all figure paths in final report resolve: ok
+[PASS] final report records the adjustment/retest
+[PASS] final report names both point tables
+[PASS] draft report exists
+[PASS] final report .docx exists and is non-trivial
+[PASS] final report .pdf exists and is non-trivial
+
+SUMMARY: passed=129, failed=0, skipped=0
+ALL CHECKS PASSED
+
+
+[exit 0]
+
+RESULT: ALL SCRIPTS SUCCEEDED

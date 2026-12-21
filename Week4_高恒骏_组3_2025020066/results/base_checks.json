@@ -1,0 +1,62 @@
+{
+  "input_points": "results/points_laser.csv",
+  "output_points": "results/points_base.csv",
+  "install": {
+    "base_frame_id": "base_link",
+    "laser_frame_id": "laser",
+    "translation_m": {
+      "x": 0.25,
+      "y": 0.1,
+      "z": 0.0
+    },
+    "yaw_deg": 15.0,
+    "convention": "p_base = R_z(yaw_deg) * p_laser + t; the laser origin in base_link is t",
+    "ros_static_transform_note": "publish base_link -> laser as x=0.25 y=0.10 z=0, yaw=15 deg, pitch=0, roll=0 (tf2 expects radians)"
+  },
+  "yaw_rad": 0.2617993877991494,
+  "header_order": [
+    "beam_id",
+    "origin_x_m",
+    "origin_y_m",
+    "hit_x_m",
+    "hit_y_m"
+  ],
+  "rows_laser": 66,
+  "rows_base": 66,
+  "row_counts_equal": true,
+  "beam_ids_equal": true,
+  "all_origins_equal_install_translation": true,
+  "inverse_check": {
+    "beam_id": 65,
+    "laser_point_m": [
+      1.732050808,
+      3.0
+    ],
+    "base_ray": {
+      "origin_m": [
+        0.25,
+        0.1
+      ],
+      "hit_m": [
+        1.146575473,
+        3.446065215
+      ]
+    },
+    "hit_minus_translation_m": [
+      0.896575473,
+      3.346065215
+    ],
+    "after_rotate_minus_yaw_m": [
+      1.732050808385098,
+      2.999999999831783
+    ],
+    "abs_error_x_m": 3.8509795352581477e-10,
+    "abs_error_y_m": 1.6821699588831507e-10,
+    "euclidean_error_m": 4.202349241977159e-10,
+    "tolerance_m": 0.001,
+    "pass": true
+  },
+  "max_roundtrip_error_m": 6.742194990598116e-10,
+  "max_roundtrip_within_tolerance": true,
+  "all_checks_pass": true
+}

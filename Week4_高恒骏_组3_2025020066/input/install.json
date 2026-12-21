@@ -1,0 +1,12 @@
+{
+  "base_frame_id": "base_link",
+  "laser_frame_id": "laser",
+  "translation_m": {
+    "x": 0.25,
+    "y": 0.1,
+    "z": 0.0
+  },
+  "yaw_deg": 15.0,
+  "convention": "p_base = R_z(yaw_deg) * p_laser + t; the laser origin in base_link is t",
+  "ros_static_transform_note": "publish base_link -> laser as x=0.25 y=0.10 z=0, yaw=15 deg, pitch=0, roll=0 (tf2 expects radians)"
+}

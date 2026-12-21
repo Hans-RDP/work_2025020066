@@ -1,0 +1,9 @@
+{
+  "frame_id": "laser",
+  "angle_min_deg": -30.0,
+  "angle_increment_deg": 2.0,
+  "num_beams": 31,
+  "range_min_m": 0.2,
+  "range_max_m": 4.0,
+  "note": "Initial layout used in the draft; retested by retest_adjustment.py"
+}

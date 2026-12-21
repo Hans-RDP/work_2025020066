@@ -1,0 +1,12 @@
+beam_id,new_value,kind,note
+5,,missing,缺测：置为 null
+10,9.5,above_max,超量程：9.5 > 4.0
+20,0.12,below_min,低于下量程：0.12 < 0.2
+25,0.2,boundary_min_keep,下端点探针：0.2 应保留
+30,0.15,below_min,低于下量程
+35,12.0,above_max,超量程
+45,,missing,缺测：置为 null
+50,5.005,above_max,略高于上量程：5.005 > 4.0
+55,,missing,缺测：置为 null
+60,-0.5,below_min,负值：-0.5 < 0.2
+65,4.0,boundary_max_keep,上端点探针：4.0 应保留
