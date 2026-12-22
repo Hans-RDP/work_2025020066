@@ -76,7 +76,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
   </style>
 </head>
 <body>
-<h1 id="机器人操作系统ros1-noeticweek3-实验报告">机器人操作系统（ROS1 Noetic）Week3 实验报告</h1>
+<h1 id="自动驾驶系统ros1-noeticweek3-实验报告">自动驾驶系统（ROS1 Noetic）Week3 实验报告</h1>
 <blockquote>
 <p><strong>课程阶段</strong>：Week 3 —— ROS 服务 + TF + RViz + Gazebo 与 rosbag <strong>报告类型</strong>：最终版（final）　　<strong>对应任务书</strong>：<code>Week3任务要求.pdf</code>（2026-12-11） <strong>实验环境</strong>：Ubuntu 20.04.6 LTS + ROS Noetic + Gazebo Classic 11 + Python 3.8.10</p>
 </blockquote>
@@ -1213,7 +1213,7 @@ topics:      /clock        21301 msgs    : rosgraph_msgs/Clock
 <p>这样做的收益： - 不占用带宽（动态 TF 可能几十 Hz，静态段若也这样发，纯属浪费）； - 不会「丢帧」——晚启动的 RViz 也能拿到完整树。</p>
 <p>代价：<strong>不能通过修改参数动态改变静态 TF</strong>，要改必须重启发布节点。</p>
 <h3 id="q5为什么-tf-的消息必须带时间戳">Q5：为什么 TF 的消息必须带时间戳？</h3>
-<p>TF 是「在<strong>某个时刻</strong>，父坐标系到子坐标系的变换」。机器人各部件的数据到达时间不同 （激光 10 Hz、相机 30 Hz、里程计 50 Hz），tf2 需要按时间戳<strong>插值</strong>出 「处理这帧激光时，车体在哪」。所以查询时要指定 <code>Time</code>：</p>
+<p>TF 是「在<strong>某个时刻</strong>，父坐标系到子坐标系的变换」。自动驾驶车辆各部件的数据到达时间不同 （激光 10 Hz、相机 30 Hz、里程计 50 Hz），tf2 需要按时间戳<strong>插值</strong>出 「处理这帧激光时，车体在哪」。所以查询时要指定 <code>Time</code>：</p>
 <div class="sourceCode" id="cb46"><pre class="sourceCode python"><code class="sourceCode python"><a class="sourceLine" id="cb46-1" title="1">tf_buffer.lookup_transform(<span class="st">&quot;odom&quot;</span>, <span class="st">&quot;laser&quot;</span>, rospy.Time(<span class="dv">0</span>))     <span class="co"># 最新可用</span></a>
 <a class="sourceLine" id="cb46-2" title="2">tf_buffer.lookup_transform(<span class="st">&quot;odom&quot;</span>, <span class="st">&quot;laser&quot;</span>, laser_msg.header.stamp)  <span class="co"># 与传感器同步</span></a></code></pre></div>
 <p>如果时间戳全写成 0 或系统时间（而数据用仿真时间），查询就会报 <code>Lookup would require extrapolation into the future/past</code>。</p>
