@@ -33,6 +33,7 @@
 - [附录 A：文件清单](#附录-a文件清单)
 - [附录 B：两次有效束号与剔除记录](#附录-b两次有效束号与剔除记录)
 - [附录 C：复现命令与字段说明](#附录-c复现命令与字段说明)
+- [附录 D：提交信息](#附录-d提交信息)
 
 ---
 
@@ -673,3 +674,13 @@ ALL CHECKS PASSED
 | `results/points_base.csv` | `beam_id` | 与原始扫描一致的原束号 |
 |  | `origin_x_m` / `origin_y_m` | 射线起点（雷达在 base_link 下的安装位置） |
 |  | `hit_x_m` / `hit_y_m` | 命中点在 base_link 下的坐标 |
+
+---
+
+## 附录 D：提交信息
+
+- 组号：3　姓名：高恒骏　学号：2025020066
+- 仓库地址：https://github.com/Hans-RDP/work_2025020066/tree/main/Week4_高恒骏_组3_2025020066
+- 仓库目录：`Week4_高恒骏_组3_2025020066/`
+- 报告命名：`team_高恒骏_week4_final.md`（草稿：`team_高恒骏_week4_draft.md`）
+- 提交方式：个人 GitHub 仓库 → 打包发给组长 → 组长汇总发到老师邮箱
