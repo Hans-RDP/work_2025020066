@@ -1,0 +1,223 @@
+{
+  "zero_time": {
+    "definition": "first message record time in the bag",
+    "bag_start_stamp": 1797390472.8833292,
+    "bag_end_stamp": 1797390531.0530288,
+    "duration_s": 58.16969966888428
+  },
+  "topic_coverage_s": {
+    "/odom": {
+      "messages": 5540,
+      "first_s": 0.0022652149200439453,
+      "last_s": 58.158260107040405,
+      "max_gap_s": 0.0210421085357666,
+      "median_gap_s": 0.010490894317626953
+    },
+    "/scan": {
+      "messages": 582,
+      "first_s": 0.03850817680358887,
+      "last_s": 58.10931181907654,
+      "max_gap_s": 0.11275124549865723,
+      "median_gap_s": 0.10190224647521973
+    },
+    "/tf": {
+      "messages": 7568,
+      "first_s": 0.0024547576904296875,
+      "last_s": 58.16969966888428,
+      "max_gap_s": 0.021532773971557617,
+      "median_gap_s": 0.00872659683227539
+    },
+    "/tf_static": {
+      "messages": 3,
+      "first_s": 0.0,
+      "last_s": 0.0012378692626953125,
+      "max_gap_s": 0.0008029937744140625,
+      "median_gap_s": 0.0006189346313476562
+    }
+  },
+  "valid_time_range_s": [
+    0.0,
+    58.16969966888428
+  ],
+  "valid_time_range_text": "0.0-58.2 s",
+  "validity_note": "All 582 /scan frames, 5540 /odom messages and 7568 /tf transforms are present across the full bag; max gaps are small. The first small offsets are only because topic messages are recorded at slightly different times.",
+  "strict_transform_coverage": {
+    "definition": "a scan is covered when a /tf base_link->laser_frame sample and a /odom or /tf odom->base_link sample exist at or before its header stamp",
+    "scans_with_prior_odom": 581,
+    "scans_with_prior_base_laser": 580,
+    "scans_with_prior_both": 580,
+    "first_scan_with_prior_odom": {
+      "index": 1,
+      "sequence": 18932,
+      "bag_relative_s": 0.14332842826843262,
+      "header_stamp": 1797390472.9147499,
+      "odom_prior": true,
+      "base_laser_prior": false
+    },
+    "first_scan_with_prior_base_laser": {
+      "index": 2,
+      "sequence": 18933,
+      "bag_relative_s": 0.243333101272583,
+      "header_stamp": 1797390473.0150588,
+      "odom_prior": true,
+      "base_laser_prior": true
+    },
+    "first_scan_with_prior_both": {
+      "index": 2,
+      "sequence": 18933,
+      "bag_relative_s": 0.243333101272583,
+      "header_stamp": 1797390473.0150588,
+      "odom_prior": true,
+      "base_laser_prior": true
+    },
+    "strict_scan_range_s": [
+      0.243333101272583,
+      58.10931181907654
+    ],
+    "note": "the first scan is before both dynamic topics; the second is after odom but before the first base_link->laser_frame sample"
+  },
+  "odometry": {
+    "samples": 5540,
+    "path_length_m": 12.37538805177155,
+    "start_xy": [
+      -10.146176337819107,
+      -5.192731597147866
+    ],
+    "end_xy": [
+      -10.467934855515576,
+      -5.758646887630431
+    ],
+    "start_end_distance_m": 0.6509905219833818,
+    "key_poses": {
+      "0s": {
+        "time_s": 0.0022652149200439453,
+        "x": -10.146176337819107,
+        "y": -5.192731597147866,
+        "yaw_rad": -3.1138886369063887,
+        "distance_to_start_m": 0.0,
+        "path_length_m": 0.0
+      },
+      "10s": {
+        "time_s": 9.998400926589966,
+        "x": -10.794530301759638,
+        "y": -5.210806744065697,
+        "yaw_rad": -3.11368086036605,
+        "distance_to_start_m": 0.6486058691482067,
+        "path_length_m": 0.6486058715116725
+      },
+      "49s": {
+        "time_s": 49.00421071052551,
+        "x": -9.605943291656938,
+        "y": -5.559364070831425,
+        "yaw_rad": -2.049622046558867,
+        "distance_to_start_m": 0.6528944133050771,
+        "path_length_m": 11.415771852924122
+      },
+      "58.2s": {
+        "time_s": 58.158260107040405,
+        "x": -10.467934855515576,
+        "y": -5.758646887630431,
+        "yaw_rad": 3.117292984382114,
+        "distance_to_start_m": 0.6509905219833818,
+        "path_length_m": 12.37538805177155
+      }
+    }
+  },
+  "revisit": {
+    "reported_segment_s": [
+      49.0,
+      58.2
+    ],
+    "detection_threshold_m": 0.7,
+    "detection_min_time_gap_s": 5.0,
+    "detection_min_path_m": 2.0,
+    "detected_intervals_s": [
+      [
+        46.99799299240112,
+        58.158260107040405
+      ]
+    ],
+    "distance_to_start_at_49s_m": 0.6528944133050771,
+    "max_distance_to_start_in_49_58p2_m": 0.6636326516953862,
+    "note": "The group's suggested late window 49.0-58.2 s lies inside the 0.70 m revisit region; the automated 0.70 m threshold starts earlier, at about 47.0 s. The reported hand-off segment uses the conservative late window and is corroborated by laser range similarity."
+  },
+  "laser_evidence": {
+    "reference": "stationary start scan near 2.5 s",
+    "pairs": [
+      {
+        "reference_time_s": 2.535672903060913,
+        "comparison_time_s": 2.535672903060913,
+        "common_beams": 531,
+        "mean_abs_difference_m": 0.0,
+        "median_abs_difference_m": 0.0,
+        "pearson_r": 1.0
+      },
+      {
+        "reference_time_s": 2.535672903060913,
+        "comparison_time_s": 20.029452800750732,
+        "common_beams": 357,
+        "mean_abs_difference_m": 2.0177983235912165,
+        "median_abs_difference_m": 1.3580000400543213,
+        "pearson_r": 0.6235378255116732
+      },
+      {
+        "reference_time_s": 2.535672903060913,
+        "comparison_time_s": 35.01908016204834,
+        "common_beams": 272,
+        "mean_abs_difference_m": 4.474536773036508,
+        "median_abs_difference_m": 3.0094997882843018,
+        "pearson_r": -0.10634746294340379
+      },
+      {
+        "reference_time_s": 2.535672903060913,
+        "comparison_time_s": 45.01534914970398,
+        "common_beams": 302,
+        "mean_abs_difference_m": 3.760364255368315,
+        "median_abs_difference_m": 1.8224999904632568,
+        "pearson_r": -0.16575346546809466
+      },
+      {
+        "reference_time_s": 2.535672903060913,
+        "comparison_time_s": 49.00856351852417,
+        "common_beams": 298,
+        "mean_abs_difference_m": 2.661778526818192,
+        "median_abs_difference_m": 2.123500347137451,
+        "pearson_r": 0.4223299514858242
+      },
+      {
+        "reference_time_s": 2.535672903060913,
+        "comparison_time_s": 52.01610445976257,
+        "common_beams": 428,
+        "mean_abs_difference_m": 0.514850459923254,
+        "median_abs_difference_m": 0.2969999313354492,
+        "pearson_r": 0.9180640364312033
+      },
+      {
+        "reference_time_s": 2.535672903060913,
+        "comparison_time_s": 55.01144051551819,
+        "common_beams": 424,
+        "mean_abs_difference_m": 0.49196224814316014,
+        "median_abs_difference_m": 0.33249974250793457,
+        "pearson_r": 0.9790183687037017
+      },
+      {
+        "reference_time_s": 2.535672903060913,
+        "comparison_time_s": 57.00844883918762,
+        "common_beams": 435,
+        "mean_abs_difference_m": 0.5178942346024787,
+        "median_abs_difference_m": 0.35700035095214844,
+        "pearson_r": 0.9760899933006772
+      },
+      {
+        "reference_time_s": 2.535672903060913,
+        "comparison_time_s": 58.10931181907654,
+        "common_beams": 435,
+        "mean_abs_difference_m": 0.5207839146427724,
+        "median_abs_difference_m": 0.3710002899169922,
+        "pearson_r": 0.9756111990722416
+      }
+    ],
+    "interpretation": "Pearson r on common valid beams rises to 0.92 at 52 s and 0.976-0.979 at 55-58 s; mid-loop scans at 35/45 s have r near zero, so the late similarity is not a generic effect of a small room."
+  },
+  "collector_and_site": "not required for the course-provided unified bag"
+}

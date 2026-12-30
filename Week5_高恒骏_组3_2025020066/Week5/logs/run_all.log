@@ -1,0 +1,86 @@
+run started 2026-12-29T18:05:34.286477+08:00
+working directory: C:\Users\36305\Documents\deepseek-harness\default-workspace\项目3_Week5\Week5
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m unittest discover -s src/tests -t . -v
+
+[stderr]
+test_center_roundtrip_is_within_half_a_cell (src.tests.test_core.GridGeometryTests.test_center_roundtrip_is_within_half_a_cell) ... ok
+test_edges_and_no_wrap (src.tests.test_core.GridGeometryTests.test_edges_and_no_wrap) ... ok
+test_grid_from_points_has_margin (src.tests.test_core.GridGeometryTests.test_grid_from_points_has_margin) ... ok
+test_negative_coordinates_use_floor_not_truncation (src.tests.test_core.GridGeometryTests.test_negative_coordinates_use_floor_not_truncation) ... ok
+test_clamping (src.tests.test_core.OccupancyTests.test_clamping) ... ok
+test_free_path_and_one_hit (src.tests.test_core.OccupancyTests.test_free_path_and_one_hit) ... ok
+test_known_cancelled_cell_differs_from_unknown (src.tests.test_core.OccupancyTests.test_known_cancelled_cell_differs_from_unknown) ... ok
+test_save_load_and_continue (src.tests.test_core.OccupancyTests.test_save_load_and_continue) ... ok
+test_start_equals_end_counts_only_one_hit (src.tests.test_core.OccupancyTests.test_start_equals_end_counts_only_one_hit) ... ok
+test_corner_crossing_has_no_duplicates (src.tests.test_core.TraversalTests.test_corner_crossing_has_no_duplicates) ... ok
+test_diagonal_path_reaches_endpoint (src.tests.test_core.TraversalTests.test_diagonal_path_reaches_endpoint) ... ok
+test_horizontal_path_includes_both_endpoints (src.tests.test_core.TraversalTests.test_horizontal_path_includes_both_endpoints) ... ok
+test_start_equals_end_is_one_cell (src.tests.test_core.TraversalTests.test_start_equals_end_is_one_cell) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.173s
+
+OK
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.bag_inventory --bag ../week5_laser.bag --out handoff/bag_inventory.json
+wrote handoff\bag_inventory.json: {'/odom': 5540, '/scan': 582, '/tf': 7568, '/tf_static': 3}
+first scan before first /tf (ms): 69.72289085388184
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.handoff_validation --bag ../week5_laser.bag --out-dir handoff
+valid range 0.0-58.170 s; revisit detection [[46.99799299240112, 58.158260107040405]]; reported [49.0, 58.2]
+laser r: [(2.5, 1.0), (20.0, 0.624), (35.0, -0.106), (45.0, -0.166), (49.0, 0.422), (52.0, 0.918), (55.0, 0.979), (57.0, 0.976), (58.1, 0.976)]
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.build_map --config config/res_0p05.json
+resolution 0.05: 97x165 cells, origin=(-0.750,-3.750)
+rays=66, path sum=4358, known=2837, unknown=13168
+query beam 45: path=59 cells, hit cell=(101,54)
+wrote results\res_0p05
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.scoring --map-dir results/res_0p05 --points-csv ../Week4/points_base.csv --beam-id 45 --offsets-config config/scoring.json
+beam 45: path=59 cells, free=58
+      original: hit=known hit_score=0.6899744811276125 free_score=0.7345609084607261 unknown=0 oob=0
+        +1_col: hit=unknown hit_score=0.5 free_score=0.7145517877995988 unknown=1 oob=0
+        -1_col: hit=known hit_score=0.401312339887548 free_score=0.7326227480340561 unknown=1 oob=0
+        +1_row: hit=known hit_score=0.6899744811276125 free_score=0.7254780160793316 unknown=0 oob=0
+        -1_row: hit=known hit_score=0.401312339887548 free_score=0.7290127959490875 unknown=0 oob=0
+        +2_col: hit=unknown hit_score=0.5 free_score=0.7126628453850841 unknown=2 oob=0
+        -2_col: hit=known hit_score=0.401312339887548 free_score=0.726357544010794 unknown=3 oob=0
+     oob_probe: hit=out_of_bounds hit_score=None free_score=None unknown=0 oob=58
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.repeat_conflict --map-dir results/res_0p05 --repetitions 20
+target cell (101,54), initial p=0.689974
+hit saturation at step 4, opposite saturation at step 20, final p=0.017986
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.verify_reload --map-dir results/res_0p05 --points-csv ../Week4/points_base.csv --beam-id 45
+reload results\res_0p05: 20/20 checks passed; beam 45 path=59
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.build_map --config config/res_0p10.json
+resolution 0.1: 49x83 cells, origin=(-0.800,-3.800)
+rays=66, path sum=2252, known=861, unknown=3206
+query beam 45: path=30 cells, hit cell=(51,27)
+wrote results\res_0p10
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.scoring --map-dir results/res_0p10 --points-csv ../Week4/points_base.csv --beam-id 45 --offsets-config config/scoring.json
+beam 45: path=30 cells, free=29
+      original: hit=known hit_score=0.8320183851339245 free_score=0.839408080664162 unknown=0 oob=0
+        +1_col: hit=unknown hit_score=0.5 free_score=0.8110410820853133 unknown=0 oob=0
+        -1_col: hit=known hit_score=0.31002551887238755 free_score=0.8381887065985962 unknown=1 oob=0
+        +1_row: hit=known hit_score=0.6899744811276125 free_score=0.8156428685444009 unknown=0 oob=0
+        -1_row: hit=known hit_score=0.31002551887238755 free_score=0.8367324003339257 unknown=0 oob=0
+        +2_col: hit=unknown hit_score=0.5 free_score=0.7714590390127184 unknown=1 oob=0
+        -2_col: hit=known hit_score=0.31002551887238755 free_score=0.8157517081700351 unknown=3 oob=0
+     oob_probe: hit=out_of_bounds hit_score=None free_score=None unknown=0 oob=29
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.repeat_conflict --map-dir results/res_0p10 --repetitions 20
+target cell (51,27), initial p=0.832018
+hit saturation at step 3, opposite saturation at step 20, final p=0.017986
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.verify_reload --map-dir results/res_0p10 --points-csv ../Week4/points_base.csv --beam-id 45
+reload results\res_0p10: 20/20 checks passed; beam 45 path=30
+
+$ C:\Users\36305\AppData\Local\Programs\Python\Python314\python.exe -m src.compare_resolution --first results/res_0p05 --second results/res_0p10 --out-dir results
+0.05 m: 97x165 grid, path=59 cells, hit=0.6900, free=0.7346
+0.10 m: 49x83 grid, path=30 cells, hit=0.8320, free=0.8394
+
+run finished 2026-12-29T18:05:45.555380+08:00

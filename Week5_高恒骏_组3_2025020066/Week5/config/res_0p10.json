@@ -1,0 +1,17 @@
+{
+  "points_csv": "../Week4/points_base.csv",
+  "installation_json": "../Week4/install.json",
+  "output_dir": "results/res_0p10",
+  "resolution": 0.1,
+  "margin_m": 1.0,
+  "query_beam_id": 45,
+  "make_figures": true,
+  "update": {
+    "initial_log_odds": 0.0,
+    "log_odds_occupancy": 0.8,
+    "log_odds_free": -0.4,
+    "log_odds_min": -4.0,
+    "log_odds_max": 4.0,
+    "occupancy_threshold": 0.5
+  }
+}

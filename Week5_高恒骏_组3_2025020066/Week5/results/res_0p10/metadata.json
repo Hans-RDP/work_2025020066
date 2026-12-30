@@ -1,0 +1,226 @@
+{
+  "format": "week5_occupancy_grid_v1",
+  "frame_id": "base_link",
+  "grid": {
+    "origin_x": -0.8,
+    "origin_y": -3.8000000000000003,
+    "resolution": 0.1,
+    "width": 49,
+    "height": 83,
+    "x_max": 4.1000000000000005,
+    "y_max": 4.5,
+    "cell_count": 4067,
+    "x_axis": "col",
+    "y_axis": "row"
+  },
+  "update_params": {
+    "initial_log_odds": 0.0,
+    "log_odds_occupancy": 0.8,
+    "log_odds_free": -0.4,
+    "log_odds_min": -4.0,
+    "log_odds_max": 4.0,
+    "occupancy_threshold": 0.5,
+    "initial_probability": 0.5,
+    "probability_at_log_min": 0.01798620996209156,
+    "probability_at_log_max": 0.9820137900379085,
+    "formula_probability": "p = 1 / (1 + exp(-log_odds))"
+  },
+  "class_encoding": {
+    "0": "unknown",
+    "1": "known_free",
+    "2": "known_occupied"
+  },
+  "array_order": "[row, col] = [y, x]; row 0 is the lowest y",
+  "arrays": {
+    "log_odds": "log_odds.npy (float64 evidence)",
+    "known": "known.npy (bool observation marker)",
+    "probability": "probability.npy (float64 p)",
+    "hit_count": "hit_count.npy (uint32 occupancy-evidence count)",
+    "free_count": "free_count.npy (uint32 free-evidence count)",
+    "class_label": "class_label.npy (uint8 0/1/2)"
+  },
+  "statistics": {
+    "rays": 66,
+    "grid_cells": 4067,
+    "known_cells": 861,
+    "unknown_cells": 3206,
+    "occupied_known_cells": 58,
+    "free_known_cells": 803,
+    "cells_with_hit_evidence": 58,
+    "cells_with_free_evidence": 810,
+    "sum_of_ray_path_lengths": 2252,
+    "sum_of_free_updates": 2186,
+    "sum_of_hit_updates": 66,
+    "path_sum_minus_unique_known": 1391,
+    "mean_path_cells_per_ray": 34.121212121212125,
+    "probabilities": {
+      "known_min": 0.01798620996209156,
+      "known_max": 0.8320183851339245,
+      "unknown_all_exactly_half": true
+    },
+    "unknown_marker": {
+      "unknown_with_nonzero_log_odds": 0,
+      "unknown_with_hit_count": 0,
+      "unknown_with_free_count": 0,
+      "known_with_zero_log_odds": 0
+    },
+    "log_odds_limits": [
+      -4.0,
+      4.0
+    ]
+  },
+  "extra": {
+    "points_csv": "..\\Week4\\points_base.csv",
+    "points_sha256": "3d2c81c70868ea25fe5f63676c856b46a76b794f2ee5fad84c2c615314cf1f93",
+    "installation_json": "..\\Week4\\install.json",
+    "installation_sha256": "de8a741f4c68a6d140aafa9549eba33bfbe2ef7531e90abccf2276dcd7f10ee7",
+    "installation_check": {
+      "file": "..\\Week4\\install.json",
+      "base_frame_id": "base_link",
+      "laser_frame_id": "laser",
+      "translation_m": {
+        "x": 0.25,
+        "y": 0.1,
+        "z": 0.0
+      },
+      "yaw_deg": 15.0,
+      "convention": "p_base = R_z(yaw_deg) * p_laser + t; the laser origin in base_link is t",
+      "unique_origins": [
+        [
+          0.25,
+          0.1
+        ]
+      ],
+      "max_origin_to_translation_m": 0.0,
+      "base_frame_is_base_link": true,
+      "all_origins_match_translation": true,
+      "note": "points_base.csv already includes this base_link transform; yaw is recorded but deliberately not applied again"
+    },
+    "beam_count": 66,
+    "query_beam_id": 45,
+    "query_ray": {
+      "beam_id": 45,
+      "origin_x_m": 0.25,
+      "origin_y_m": 0.1,
+      "hit_x_m": 1.993446796,
+      "hit_y_m": 1.320774589,
+      "origin_row": 39,
+      "origin_col": 10,
+      "hit_row": 51,
+      "hit_col": 27,
+      "origin_center_x_m": 0.25,
+      "origin_center_y_m": 0.1499999999999999,
+      "hit_center_x_m": 1.95,
+      "hit_center_y_m": 1.35,
+      "origin_err_x_m": 0.0,
+      "origin_err_y_m": 0.049999999999999906,
+      "hit_err_x_m": 0.04344679600000001,
+      "hit_err_y_m": 0.02922541100000009,
+      "path_cells": 30,
+      "negative_hit_axes": {
+        "x": false,
+        "y": false,
+        "x_still_inside": true,
+        "y_still_inside": true
+      },
+      "start_equals_end_cell": false
+    },
+    "query_figure_pair": {
+      "map": "fig_map.png",
+      "ray_profile": "fig_ray_profile.png"
+    },
+    "boundary_checks": {
+      "resolution_m": 0.1,
+      "origin_cell": {
+        "row": 0,
+        "col": 0
+      },
+      "just_inside_upper_edge": {
+        "row": 82,
+        "col": 48
+      },
+      "outside_negative": {
+        "row": -1,
+        "col": -1
+      },
+      "outside_upper_exclusive": {
+        "row": 83,
+        "col": 49
+      },
+      "checks": {
+        "origin_maps_to_0_0": true,
+        "upper_right_inside_maps_to_last_cell": true,
+        "upper_right_edge_is_outside": true,
+        "negative_side_is_outside": true,
+        "all_input_centres_within_half_cell": true,
+        "negative_cell_in_bounds": false,
+        "upper_cell_in_bounds": false,
+        "negative_index_not_wrapped": true,
+        "upper_index_not_wrapped": true
+      },
+      "max_abs_center_error_m": {
+        "x": 0.049927972999999515,
+        "y": 0.049999999999999906
+      },
+      "half_cell_m": 0.05
+    },
+    "same_cell_check": {
+      "start_m": [
+        0.021,
+        0.021
+      ],
+      "end_m": [
+        0.049,
+        0.049
+      ],
+      "start_cell": {
+        "row": 0,
+        "col": 0
+      },
+      "end_cell": {
+        "row": 0,
+        "col": 0
+      },
+      "path_cells": 1,
+      "start_equals_end_cell": true,
+      "hit_count_at_end": 1,
+      "free_count_at_end": 0,
+      "known_at_end": true,
+      "single_hit_only": true,
+      "record": [
+        {
+          "row": 0,
+          "col": 0,
+          "log_odds_before": 0.0,
+          "log_odds_after": 0.8,
+          "probability_before": 0.5,
+          "probability_after": 0.6899744811276125,
+          "step": 1,
+          "role": "hit"
+        }
+      ]
+    },
+    "unknown_vs_cancelled_check": {
+      "target_cell": {
+        "row": 1,
+        "col": 1
+      },
+      "untouched_cell": {
+        "row": 1,
+        "col": 2
+      },
+      "target_log_odds": 0.0,
+      "target_probability": 0.5,
+      "target_known": true,
+      "target_hit_count": 1,
+      "target_free_count": 2,
+      "untouched_log_odds": 0.0,
+      "untouched_probability": 0.5,
+      "untouched_known": false,
+      "check": true
+    },
+    "margin_m": 1.0,
+    "resolution_m": 0.1,
+    "note": "Single-scan local map in base_link; odometry is not applied."
+  }
+}

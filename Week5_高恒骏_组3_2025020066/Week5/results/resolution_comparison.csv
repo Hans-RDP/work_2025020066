@@ -1,0 +1,3 @@
+map_dir,resolution_m,width_cells,height_cells,grid_cells,origin_x_m,origin_y_m,known_cells,unknown_cells,query_beam_id,query_path_cells,free_cells_used,hit_score_original,free_score_original,hit_score_plus_1_col,free_score_plus_1_col
+results\res_0p05,0.05,97,165,16005,-0.75,-3.75,2837,13168,45,59,58,0.6899744811276125,0.7345609084607261,0.5,0.7145517877995988
+results\res_0p10,0.1,49,83,4067,-0.8,-3.8000000000000003,861,3206,45,30,29,0.8320183851339245,0.839408080664162,0.5,0.8110410820853133

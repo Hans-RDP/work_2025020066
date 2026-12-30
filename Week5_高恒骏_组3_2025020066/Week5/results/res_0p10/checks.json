@@ -1,0 +1,114 @@
+{
+  "installation_check": {
+    "file": "..\\Week4\\install.json",
+    "base_frame_id": "base_link",
+    "laser_frame_id": "laser",
+    "translation_m": {
+      "x": 0.25,
+      "y": 0.1,
+      "z": 0.0
+    },
+    "yaw_deg": 15.0,
+    "convention": "p_base = R_z(yaw_deg) * p_laser + t; the laser origin in base_link is t",
+    "unique_origins": [
+      [
+        0.25,
+        0.1
+      ]
+    ],
+    "max_origin_to_translation_m": 0.0,
+    "base_frame_is_base_link": true,
+    "all_origins_match_translation": true,
+    "note": "points_base.csv already includes this base_link transform; yaw is recorded but deliberately not applied again"
+  },
+  "boundary_checks": {
+    "resolution_m": 0.1,
+    "origin_cell": {
+      "row": 0,
+      "col": 0
+    },
+    "just_inside_upper_edge": {
+      "row": 82,
+      "col": 48
+    },
+    "outside_negative": {
+      "row": -1,
+      "col": -1
+    },
+    "outside_upper_exclusive": {
+      "row": 83,
+      "col": 49
+    },
+    "checks": {
+      "origin_maps_to_0_0": true,
+      "upper_right_inside_maps_to_last_cell": true,
+      "upper_right_edge_is_outside": true,
+      "negative_side_is_outside": true,
+      "all_input_centres_within_half_cell": true,
+      "negative_cell_in_bounds": false,
+      "upper_cell_in_bounds": false,
+      "negative_index_not_wrapped": true,
+      "upper_index_not_wrapped": true
+    },
+    "max_abs_center_error_m": {
+      "x": 0.049927972999999515,
+      "y": 0.049999999999999906
+    },
+    "half_cell_m": 0.05
+  },
+  "same_cell_check": {
+    "start_m": [
+      0.021,
+      0.021
+    ],
+    "end_m": [
+      0.049,
+      0.049
+    ],
+    "start_cell": {
+      "row": 0,
+      "col": 0
+    },
+    "end_cell": {
+      "row": 0,
+      "col": 0
+    },
+    "path_cells": 1,
+    "start_equals_end_cell": true,
+    "hit_count_at_end": 1,
+    "free_count_at_end": 0,
+    "known_at_end": true,
+    "single_hit_only": true,
+    "record": [
+      {
+        "row": 0,
+        "col": 0,
+        "log_odds_before": 0.0,
+        "log_odds_after": 0.8,
+        "probability_before": 0.5,
+        "probability_after": 0.6899744811276125,
+        "step": 1,
+        "role": "hit"
+      }
+    ]
+  },
+  "unknown_vs_cancelled_check": {
+    "target_cell": {
+      "row": 1,
+      "col": 1
+    },
+    "untouched_cell": {
+      "row": 1,
+      "col": 2
+    },
+    "target_log_odds": 0.0,
+    "target_probability": 0.5,
+    "target_known": true,
+    "target_hit_count": 1,
+    "target_free_count": 2,
+    "untouched_log_odds": 0.0,
+    "untouched_probability": 0.5,
+    "untouched_known": false,
+    "check": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "offsets": [
+    {"label": "original", "dx_cells": 0, "dy_cells": 0},
+    {"label": "+1_col", "dx_cells": 1, "dy_cells": 0},
+    {"label": "-1_col", "dx_cells": -1, "dy_cells": 0},
+    {"label": "+1_row", "dx_cells": 0, "dy_cells": 1},
+    {"label": "-1_row", "dx_cells": 0, "dy_cells": -1},
+    {"label": "+2_col", "dx_cells": 2, "dy_cells": 0},
+    {"label": "-2_col", "dx_cells": -2, "dy_cells": 0},
+    {"label": "oob_probe", "dx_cells": "width", "dy_cells": 0}
+  ]
+}

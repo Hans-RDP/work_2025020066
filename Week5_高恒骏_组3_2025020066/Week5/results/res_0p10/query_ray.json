@@ -1,0 +1,453 @@
+{
+  "query": {
+    "beam_id": 45,
+    "origin_x_m": 0.25,
+    "origin_y_m": 0.1,
+    "hit_x_m": 1.993446796,
+    "hit_y_m": 1.320774589,
+    "origin_row": 39,
+    "origin_col": 10,
+    "hit_row": 51,
+    "hit_col": 27,
+    "origin_center_x_m": 0.25,
+    "origin_center_y_m": 0.1499999999999999,
+    "hit_center_x_m": 1.95,
+    "hit_center_y_m": 1.35,
+    "origin_err_x_m": 0.0,
+    "origin_err_y_m": 0.049999999999999906,
+    "hit_err_x_m": 0.04344679600000001,
+    "hit_err_y_m": 0.02922541100000009,
+    "path_cells": 30,
+    "negative_hit_axes": {
+      "x": false,
+      "y": false,
+      "x_still_inside": true,
+      "y_still_inside": true
+    },
+    "start_equals_end_cell": false
+  },
+  "path_cells": [
+    {
+      "row": 39,
+      "col": 10
+    },
+    {
+      "row": 39,
+      "col": 11
+    },
+    {
+      "row": 40,
+      "col": 11
+    },
+    {
+      "row": 40,
+      "col": 12
+    },
+    {
+      "row": 40,
+      "col": 13
+    },
+    {
+      "row": 41,
+      "col": 13
+    },
+    {
+      "row": 41,
+      "col": 14
+    },
+    {
+      "row": 42,
+      "col": 14
+    },
+    {
+      "row": 42,
+      "col": 15
+    },
+    {
+      "row": 42,
+      "col": 16
+    },
+    {
+      "row": 43,
+      "col": 16
+    },
+    {
+      "row": 43,
+      "col": 17
+    },
+    {
+      "row": 44,
+      "col": 17
+    },
+    {
+      "row": 44,
+      "col": 18
+    },
+    {
+      "row": 44,
+      "col": 19
+    },
+    {
+      "row": 45,
+      "col": 19
+    },
+    {
+      "row": 45,
+      "col": 20
+    },
+    {
+      "row": 46,
+      "col": 20
+    },
+    {
+      "row": 46,
+      "col": 21
+    },
+    {
+      "row": 47,
+      "col": 21
+    },
+    {
+      "row": 47,
+      "col": 22
+    },
+    {
+      "row": 47,
+      "col": 23
+    },
+    {
+      "row": 48,
+      "col": 23
+    },
+    {
+      "row": 48,
+      "col": 24
+    },
+    {
+      "row": 49,
+      "col": 24
+    },
+    {
+      "row": 49,
+      "col": 25
+    },
+    {
+      "row": 49,
+      "col": 26
+    },
+    {
+      "row": 50,
+      "col": 26
+    },
+    {
+      "row": 50,
+      "col": 27
+    },
+    {
+      "row": 51,
+      "col": 27
+    }
+  ],
+  "record": [
+    {
+      "row": 39,
+      "col": 10,
+      "log_odds_before": -4.0,
+      "log_odds_after": -4.0,
+      "probability_before": 0.01798620996209156,
+      "probability_after": 0.01798620996209156,
+      "step": 1,
+      "role": "free"
+    },
+    {
+      "row": 39,
+      "col": 11,
+      "log_odds_before": -4.0,
+      "log_odds_after": -4.0,
+      "probability_before": 0.01798620996209156,
+      "probability_after": 0.01798620996209156,
+      "step": 2,
+      "role": "free"
+    },
+    {
+      "row": 40,
+      "col": 11,
+      "log_odds_before": 0.0,
+      "log_odds_after": -0.4,
+      "probability_before": 0.5,
+      "probability_after": 0.401312339887548,
+      "step": 3,
+      "role": "free"
+    },
+    {
+      "row": 40,
+      "col": 12,
+      "log_odds_before": -2.4,
+      "log_odds_after": -2.8,
+      "probability_before": 0.08317269649392238,
+      "probability_after": 0.057324175898868755,
+      "step": 4,
+      "role": "free"
+    },
+    {
+      "row": 40,
+      "col": 13,
+      "log_odds_before": -3.5999999999999996,
+      "log_odds_after": -3.9999999999999996,
+      "probability_before": 0.026596993576865863,
+      "probability_after": 0.017986209962091566,
+      "step": 5,
+      "role": "free"
+    },
+    {
+      "row": 41,
+      "col": 13,
+      "log_odds_before": -0.8,
+      "log_odds_after": -1.2000000000000002,
+      "probability_before": 0.31002551887238755,
+      "probability_after": 0.23147521650098232,
+      "step": 6,
+      "role": "free"
+    },
+    {
+      "row": 41,
+      "col": 14,
+      "log_odds_before": -2.0,
+      "log_odds_after": -2.4,
+      "probability_before": 0.11920292202211755,
+      "probability_after": 0.08317269649392238,
+      "step": 7,
+      "role": "free"
+    },
+    {
+      "row": 42,
+      "col": 14,
+      "log_odds_before": 0.0,
+      "log_odds_after": -0.4,
+      "probability_before": 0.5,
+      "probability_after": 0.401312339887548,
+      "step": 8,
+      "role": "free"
+    },
+    {
+      "row": 42,
+      "col": 15,
+      "log_odds_before": -1.2000000000000002,
+      "log_odds_after": -1.6,
+      "probability_before": 0.23147521650098232,
+      "probability_after": 0.16798161486607552,
+      "step": 9,
+      "role": "free"
+    },
+    {
+      "row": 42,
+      "col": 16,
+      "log_odds_before": -2.0,
+      "log_odds_after": -2.4,
+      "probability_before": 0.11920292202211755,
+      "probability_after": 0.08317269649392238,
+      "step": 10,
+      "role": "free"
+    },
+    {
+      "row": 43,
+      "col": 16,
+      "log_odds_before": -0.4,
+      "log_odds_after": -0.8,
+      "probability_before": 0.401312339887548,
+      "probability_after": 0.31002551887238755,
+      "step": 11,
+      "role": "free"
+    },
+    {
+      "row": 43,
+      "col": 17,
+      "log_odds_before": -1.2000000000000002,
+      "log_odds_after": -1.6,
+      "probability_before": 0.23147521650098232,
+      "probability_after": 0.16798161486607552,
+      "step": 12,
+      "role": "free"
+    },
+    {
+      "row": 44,
+      "col": 17,
+      "log_odds_before": 0.0,
+      "log_odds_after": -0.4,
+      "probability_before": 0.5,
+      "probability_after": 0.401312339887548,
+      "step": 13,
+      "role": "free"
+    },
+    {
+      "row": 44,
+      "col": 18,
+      "log_odds_before": -0.8,
+      "log_odds_after": -1.2000000000000002,
+      "probability_before": 0.31002551887238755,
+      "probability_after": 0.23147521650098232,
+      "step": 14,
+      "role": "free"
+    },
+    {
+      "row": 44,
+      "col": 19,
+      "log_odds_before": -1.2000000000000002,
+      "log_odds_after": -1.6,
+      "probability_before": 0.23147521650098232,
+      "probability_after": 0.16798161486607552,
+      "step": 15,
+      "role": "free"
+    },
+    {
+      "row": 45,
+      "col": 19,
+      "log_odds_before": -0.4,
+      "log_odds_after": -0.8,
+      "probability_before": 0.401312339887548,
+      "probability_after": 0.31002551887238755,
+      "step": 16,
+      "role": "free"
+    },
+    {
+      "row": 45,
+      "col": 20,
+      "log_odds_before": -0.8,
+      "log_odds_after": -1.2000000000000002,
+      "probability_before": 0.31002551887238755,
+      "probability_after": 0.23147521650098232,
+      "step": 17,
+      "role": "free"
+    },
+    {
+      "row": 46,
+      "col": 20,
+      "log_odds_before": 0.0,
+      "log_odds_after": -0.4,
+      "probability_before": 0.5,
+      "probability_after": 0.401312339887548,
+      "step": 18,
+      "role": "free"
+    },
+    {
+      "row": 46,
+      "col": 21,
+      "log_odds_before": -0.4,
+      "log_odds_after": -0.8,
+      "probability_before": 0.401312339887548,
+      "probability_after": 0.31002551887238755,
+      "step": 19,
+      "role": "free"
+    },
+    {
+      "row": 47,
+      "col": 21,
+      "log_odds_before": 0.0,
+      "log_odds_after": -0.4,
+      "probability_before": 0.5,
+      "probability_after": 0.401312339887548,
+      "step": 20,
+      "role": "free"
+    },
+    {
+      "row": 47,
+      "col": 22,
+      "log_odds_before": -0.4,
+      "log_odds_after": -0.8,
+      "probability_before": 0.401312339887548,
+      "probability_after": 0.31002551887238755,
+      "step": 21,
+      "role": "free"
+    },
+    {
+      "row": 47,
+      "col": 23,
+      "log_odds_before": -0.8,
+      "log_odds_after": -1.2000000000000002,
+      "probability_before": 0.31002551887238755,
+      "probability_after": 0.23147521650098232,
+      "step": 22,
+      "role": "free"
+    },
+    {
+      "row": 48,
+      "col": 23,
+      "log_odds_before": 0.0,
+      "log_odds_after": -0.4,
+      "probability_before": 0.5,
+      "probability_after": 0.401312339887548,
+      "step": 23,
+      "role": "free"
+    },
+    {
+      "row": 48,
+      "col": 24,
+      "log_odds_before": -0.4,
+      "log_odds_after": -0.8,
+      "probability_before": 0.401312339887548,
+      "probability_after": 0.31002551887238755,
+      "step": 24,
+      "role": "free"
+    },
+    {
+      "row": 49,
+      "col": 24,
+      "log_odds_before": 0.0,
+      "log_odds_after": -0.4,
+      "probability_before": 0.5,
+      "probability_after": 0.401312339887548,
+      "step": 25,
+      "role": "free"
+    },
+    {
+      "row": 49,
+      "col": 25,
+      "log_odds_before": -0.4,
+      "log_odds_after": -0.8,
+      "probability_before": 0.401312339887548,
+      "probability_after": 0.31002551887238755,
+      "step": 26,
+      "role": "free"
+    },
+    {
+      "row": 49,
+      "col": 26,
+      "log_odds_before": -0.4,
+      "log_odds_after": -0.8,
+      "probability_before": 0.401312339887548,
+      "probability_after": 0.31002551887238755,
+      "step": 27,
+      "role": "free"
+    },
+    {
+      "row": 50,
+      "col": 26,
+      "log_odds_before": 0.0,
+      "log_odds_after": -0.4,
+      "probability_before": 0.5,
+      "probability_after": 0.401312339887548,
+      "step": 28,
+      "role": "free"
+    },
+    {
+      "row": 50,
+      "col": 27,
+      "log_odds_before": -0.4,
+      "log_odds_after": -0.8,
+      "probability_before": 0.401312339887548,
+      "probability_after": 0.31002551887238755,
+      "step": 29,
+      "role": "free"
+    },
+    {
+      "row": 51,
+      "col": 27,
+      "log_odds_before": 0.0,
+      "log_odds_after": 0.8,
+      "probability_before": 0.5,
+      "probability_after": 0.6899744811276125,
+      "step": 30,
+      "role": "hit"
+    }
+  ]
+}

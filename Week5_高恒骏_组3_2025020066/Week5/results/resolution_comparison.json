@@ -1,0 +1,42 @@
+{
+  "comparison": [
+    {
+      "map_dir": "results\\res_0p05",
+      "resolution_m": 0.05,
+      "width_cells": 97,
+      "height_cells": 165,
+      "grid_cells": 16005,
+      "origin_x_m": -0.75,
+      "origin_y_m": -3.75,
+      "known_cells": 2837,
+      "unknown_cells": 13168,
+      "query_beam_id": 45,
+      "query_path_cells": 59,
+      "free_cells_used": 58,
+      "hit_score_original": 0.6899744811276125,
+      "free_score_original": 0.7345609084607261,
+      "hit_score_plus_1_col": 0.5,
+      "free_score_plus_1_col": 0.7145517877995988
+    },
+    {
+      "map_dir": "results\\res_0p10",
+      "resolution_m": 0.1,
+      "width_cells": 49,
+      "height_cells": 83,
+      "grid_cells": 4067,
+      "origin_x_m": -0.8,
+      "origin_y_m": -3.8000000000000003,
+      "known_cells": 861,
+      "unknown_cells": 3206,
+      "query_beam_id": 45,
+      "query_path_cells": 30,
+      "free_cells_used": 29,
+      "hit_score_original": 0.8320183851339245,
+      "free_score_original": 0.839408080664162,
+      "hit_score_plus_1_col": 0.5,
+      "free_score_plus_1_col": 0.8110410820853133
+    }
+  ],
+  "single_variable": "resolution changed from 5 cm to 10 cm with the same points table, update parameters, margin, query beam, and scoring offsets",
+  "note": "both result directories are retained; the first build is not overwritten"
+}

@@ -1,0 +1,47 @@
+{
+  "resolution": 0.05,
+  "grid": {
+    "origin_x": -0.75,
+    "origin_y": -3.75,
+    "resolution": 0.05,
+    "width": 97,
+    "height": 165,
+    "x_max": 4.1000000000000005,
+    "y_max": 4.5,
+    "cell_count": 16005,
+    "x_axis": "col",
+    "y_axis": "row"
+  },
+  "statistics": {
+    "rays": 66,
+    "grid_cells": 16005,
+    "known_cells": 2837,
+    "unknown_cells": 13168,
+    "occupied_known_cells": 66,
+    "free_known_cells": 2771,
+    "cells_with_hit_evidence": 66,
+    "cells_with_free_evidence": 2771,
+    "sum_of_ray_path_lengths": 4358,
+    "sum_of_free_updates": 4292,
+    "sum_of_hit_updates": 66,
+    "path_sum_minus_unique_known": 1521,
+    "mean_path_cells_per_ray": 66.03030303030303,
+    "probabilities": {
+      "known_min": 0.01798620996209156,
+      "known_max": 0.6899744811276125,
+      "unknown_all_exactly_half": true
+    },
+    "unknown_marker": {
+      "unknown_with_nonzero_log_odds": 0,
+      "unknown_with_hit_count": 0,
+      "unknown_with_free_count": 0,
+      "known_with_zero_log_odds": 0
+    },
+    "log_odds_limits": [
+      -4.0,
+      4.0
+    ]
+  },
+  "query_beam_id": 45,
+  "path_cells": 59
+}

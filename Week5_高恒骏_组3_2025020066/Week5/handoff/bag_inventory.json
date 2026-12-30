@@ -1,0 +1,161 @@
+{
+  "bag_file": "week5_laser.bag",
+  "bag_size_bytes": 1886850,
+  "bag_sha256": "961d101ee025b1b41d6717b5cdd83a2308a0ecc31eb4096bd0c472318b8fcea8",
+  "time_zone": "UTC+08:00",
+  "topic_counts": {
+    "/odom": 5540,
+    "/scan": 582,
+    "/tf": 7568,
+    "/tf_static": 3
+  },
+  "topic_frames": {
+    "/odom": [
+      "odom"
+    ],
+    "/scan": [
+      "laser_frame"
+    ],
+    "/tf": [
+      "base_link",
+      "laser_frame",
+      "map",
+      "odom"
+    ],
+    "/tf_static": [
+      "ascamera_hp60c_ln_1",
+      "base_link",
+      "imu_link",
+      "ul_link"
+    ]
+  },
+  "odom_child_frames": [
+    "base_link"
+  ],
+  "topic_time_coverage": {
+    "/odom": {
+      "first_stamp": 1797390472.8852072,
+      "last_stamp": 1797390531.0411823,
+      "first_time": "2026-12-16T11:07:52.885207+08:00",
+      "last_time": "2026-12-16T11:08:51.041182+08:00"
+    },
+    "/scan": {
+      "first_stamp": 1797390472.8154843,
+      "last_stamp": 1797390530.8824291,
+      "first_time": "2026-12-16T11:07:52.815484+08:00",
+      "last_time": "2026-12-16T11:08:50.882429+08:00"
+    },
+    "/tf": {
+      "first_stamp": 1797390472.8852072,
+      "last_stamp": 1797390531.8824291,
+      "first_time": "2026-12-16T11:07:52.885207+08:00",
+      "last_time": "2026-12-16T11:08:51.882429+08:00"
+    },
+    "/tf_static": {
+      "first_stamp": 1797388578.3786898,
+      "last_stamp": 1797388578.484199,
+      "first_time": "2026-12-16T10:36:18.378690+08:00",
+      "last_time": "2026-12-16T10:36:18.484199+08:00"
+    }
+  },
+  "scan_frame_count": 582,
+  "scan_valid_beams_per_frame": {
+    "min": 409,
+    "max": 613,
+    "mean": 522.9570446735395,
+    "total": 304361
+  },
+  "tf_pairs": {
+    "/tf": {
+      "odom -> base_link": 5540,
+      "base_link -> laser_frame": 1446,
+      "map -> odom": 582
+    }
+  },
+  "tf_pair_time_coverage": {
+    "base_link -> laser_frame": {
+      "first_stamp": 1797390472.9559445,
+      "last_stamp": 1797390531.0920336,
+      "count": 1446
+    },
+    "map -> odom": {
+      "first_stamp": 1797390473.8154843,
+      "last_stamp": 1797390531.8824291,
+      "count": 582
+    },
+    "odom -> base_link": {
+      "first_stamp": 1797390472.8852072,
+      "last_stamp": 1797390531.0411823,
+      "count": 5540
+    }
+  },
+  "tf_static": {
+    "base_link -> ascamera_hp60c_ln_1": [
+      {
+        "stamp": 1797388578.484199,
+        "time": "2026-12-16T10:36:18.484199+08:00",
+        "frame_id": "base_link",
+        "child_frame_id": "ascamera_hp60c_ln_1",
+        "translation_m": {
+          "x": 0.28,
+          "y": 0.0,
+          "z": 0.2
+        },
+        "quaternion_xyzw": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      }
+    ],
+    "base_link -> imu_link": [
+      {
+        "stamp": 1797388578.4191258,
+        "time": "2026-12-16T10:36:18.419126+08:00",
+        "frame_id": "base_link",
+        "child_frame_id": "imu_link",
+        "translation_m": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "quaternion_xyzw": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      }
+    ],
+    "base_link -> ul_link": [
+      {
+        "stamp": 1797388578.3786898,
+        "time": "2026-12-16T10:36:18.378690+08:00",
+        "frame_id": "base_link",
+        "child_frame_id": "ul_link",
+        "translation_m": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.57
+        },
+        "quaternion_xyzw": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        }
+      }
+    ]
+  },
+  "coverage_notes": {
+    "first_scan_stamp": 1797390472.8154843,
+    "first_scan_time": "2026-12-16T11:07:52.815484+08:00",
+    "first_tf_stamp": 1797390472.8852072,
+    "first_odom_stamp": 1797390472.8852072,
+    "first_base_link_to_laser_frame_stamp": 1797390472.9559445,
+    "first_scan_before_first_tf_ms": 69.72289085388184,
+    "first_scan_before_first_odom_ms": 69.72289085388184
+  },
+  "collector_and_site": "not required for the course-provided unified bag"
+}

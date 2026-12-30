@@ -1,0 +1,94 @@
+{
+  "map_dir": "results\\res_0p10",
+  "loaded_in_fresh_process": true,
+  "geometry": {
+    "origin_x": -0.8,
+    "origin_y": -3.8000000000000003,
+    "resolution": 0.1,
+    "width": 49,
+    "height": 83,
+    "x_max": 4.1000000000000005,
+    "y_max": 4.5,
+    "cell_count": 4067,
+    "x_axis": "col",
+    "y_axis": "row"
+  },
+  "beam_id": 45,
+  "query": {
+    "path_cells": 30,
+    "origin_cell": {
+      "row": 39,
+      "col": 10
+    },
+    "hit_cell": {
+      "row": 51,
+      "col": 27
+    },
+    "origin_center_m": [
+      0.25,
+      0.1499999999999999
+    ],
+    "hit_center_m": [
+      1.95,
+      1.35
+    ],
+    "origin_center_error_m": [
+      0.0,
+      0.049999999999999906
+    ],
+    "hit_center_error_m": [
+      0.04344679600000001,
+      0.02922541100000009
+    ]
+  },
+  "known_range": {
+    "known_cells": 861,
+    "unknown_cells": 3206,
+    "known_probability_min": 0.01798620996209156,
+    "known_probability_max": 0.8320183851339245,
+    "occupied_threshold": 0.5,
+    "occupied_cells": 58,
+    "free_cells": 803
+  },
+  "probability": {
+    "unknown_all_half": true,
+    "log_odds_limits": [
+      -4.0,
+      4.0
+    ]
+  },
+  "continuation_update": {
+    "cell": {
+      "row": 51,
+      "col": 27
+    },
+    "log_odds_before": 1.6,
+    "log_odds_after": 2.4000000000000004,
+    "probability_before": 0.8320183851339245,
+    "probability_after": 0.9168273035060777,
+    "note": "in-memory copy only; the saved map is not modified"
+  },
+  "checks": {
+    "grid_shape_matches_metadata": true,
+    "probability_shape_matches": true,
+    "class_shape_matches": true,
+    "saved_probability_matches_recomputed": true,
+    "saved_class_matches_recomputed": true,
+    "known_count_matches_metadata": true,
+    "unknown_count_matches_metadata": true,
+    "all_unknown_probability_is_half": true,
+    "all_unknown_log_odds_zero": true,
+    "all_unknown_markers_zero": true,
+    "known_probabilities_within_clamp": true,
+    "query_start_cell_in_bounds": true,
+    "query_hit_cell_in_bounds": true,
+    "query_endpoint_is_known": true,
+    "query_center_errors_within_half_cell": true,
+    "metadata_origin_matches_grid": true,
+    "continued_update_changes_cell": true,
+    "continued_update_stays_in_clamp": true,
+    "continued_update_keeps_known": true,
+    "continued_update_ok": true
+  },
+  "all_checks_passed": true
+}
