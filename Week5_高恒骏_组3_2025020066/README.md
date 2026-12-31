@@ -6,6 +6,8 @@
 
 - 最终报告：`team_高恒骏_week5_final.md`
 - 中英对照本周报告：`项目3_Week5_本周报告_中英对照_高恒骏.docx` / `.pdf`
+- 3 分钟汇报 PPT：`项目3_Week5_3分钟汇报.pptx` / `.pdf`
+- 3 分钟讲稿：`项目3_Week5_3分钟汇报讲稿.docx` / `.pdf`
 - 草稿：`team_高恒骏_week5_draft.md`
 - 源码、运行说明、配置、结果与日志：`Week5/`（入口 `Week5/README.md`）
 - 真实 Week 4 输入与安装记录：`Week4/`（入口 `Week4/README.md`）
